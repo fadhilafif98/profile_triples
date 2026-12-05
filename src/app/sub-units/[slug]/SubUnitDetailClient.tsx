@@ -186,7 +186,7 @@ export default function SubUnitDetailClient({ slug }: SubUnitDetailClientProps) 
         const memberId = match ? parseInt(match[1], 10) : 0
         const isLeader = entry.toLowerCase().includes("(leader)")
         const member = getMemberById(memberId)
-        const color = memberId ? getMemberColor(memberId) : "#D4FF00"
+        const color = memberId ? getMemberColor(memberId) : "#635BFF"
         return {
           entry,
           id: memberId,
@@ -216,7 +216,7 @@ export default function SubUnitDetailClient({ slug }: SubUnitDetailClientProps) 
   }, [allUnits, unit.slug])
 
   return (
-    <div className="min-h-dvh bg-[#FAFAFA] dark:bg-[#08080A] text-zinc-900 dark:text-[#F4F4F6] pt-20 sm:pt-24 lg:pt-28 pb-12 sm:pb-20 selection:bg-[#D4FF00] selection:text-black transition-colors">
+    <div className="min-h-dvh bg-[#FCFCFE] dark:bg-[#0B0A14] text-[#181624] dark:text-[#F6F5FA] pt-20 sm:pt-24 lg:pt-28 pb-12 sm:pb-20 selection:bg-[#635BFF]/20 dark:selection:bg-[#A89BFF]/30 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* ── 1. Clean Navigation Bar with Prev/Next Switcher ── */}
@@ -229,7 +229,7 @@ export default function SubUnitDetailClient({ slug }: SubUnitDetailClientProps) 
             <div className="flex items-center justify-between w-full sm:w-auto gap-2">
               <Link
                 href={`/sub-units/${prevUnit.slug}`}
-                className="btn-magnetic flex items-center gap-1.5 px-3 py-1.5 min-h-8 [@media(pointer:coarse)]:min-h-10 rounded-full bg-white dark:bg-[#0D0D12] border border-zinc-200 dark:border-white/10 hover:border-zinc-400 dark:hover:border-white/30 text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+                className="btn-magnetic flex items-center gap-1.5 px-3 py-1.5 min-h-8 pointer-coarse:min-h-10 rounded-full bg-white dark:bg-[#141224] border border-[#181624]/10 dark:border-white/10 hover:border-[#635BFF]/40 dark:hover:border-[#A89BFF]/40 text-xs font-sans font-medium text-[#181624] dark:text-[#F6F5FA] transition-colors shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
                 aria-label={`Prev Dimension: ${prevUnit.name}`}
               >
                 <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -237,14 +237,14 @@ export default function SubUnitDetailClient({ slug }: SubUnitDetailClientProps) 
                 <span className="hidden sm:inline">Dimension</span>
               </Link>
 
-              <span className="sm:hidden inline-flex items-center gap-1 min-h-8 text-xs font-mono text-zinc-800 dark:text-zinc-200 font-bold px-3 py-1 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200/80 dark:border-white/10 tabular-nums whitespace-nowrap">
+              <span className="sm:hidden inline-flex items-center gap-1 min-h-8 text-xs font-mono text-[#181624] dark:text-[#F6F5FA] font-bold px-3 py-1 rounded-full bg-[#F5F3FA] dark:bg-white/5 border border-[#181624]/10 dark:border-white/10 tabular-nums whitespace-nowrap">
                 <span>{String(currentIndex + 1).padStart(2, "0")}</span>
-                <span className="text-zinc-400 dark:text-zinc-500 font-normal">/ {allUnits.length}</span>
+                <span className="text-[#66627A] dark:text-[#A39EB8] font-normal">/ {allUnits.length}</span>
               </span>
 
               <Link
                 href={`/sub-units/${nextUnit.slug}`}
-                className="btn-magnetic flex items-center gap-1.5 px-3 py-1.5 min-h-8 [@media(pointer:coarse)]:min-h-10 rounded-full bg-white dark:bg-[#0D0D12] border border-zinc-200 dark:border-white/10 hover:border-zinc-400 dark:hover:border-white/30 text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+                className="btn-magnetic flex items-center gap-1.5 px-3 py-1.5 min-h-8 pointer-coarse:min-h-10 rounded-full bg-white dark:bg-[#141224] border border-[#181624]/10 dark:border-white/10 hover:border-[#635BFF]/40 dark:hover:border-[#A89BFF]/40 text-xs font-sans font-medium text-[#181624] dark:text-[#F6F5FA] transition-colors shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
                 aria-label={`Next Dimension: ${nextUnit.name}`}
               >
                 <span>Next</span>
@@ -287,14 +287,14 @@ export default function SubUnitDetailClient({ slug }: SubUnitDetailClientProps) 
               className="lg:col-span-5 space-y-4 sm:space-y-6 min-w-0"
             >
               {/* Context Tag */}
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-zinc-600 dark:text-zinc-400">
-                <span className="font-bold text-zinc-950 dark:text-[#D4FF00] uppercase tracking-[0.14em]">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-[#66627A] dark:text-[#A39EB8]">
+                <span className="font-bold text-[#635BFF] dark:text-[#A89BFF] uppercase tracking-[0.14em]">
                   {unit.era}
                 </span>
                 <span aria-hidden="true">/</span>
                 <span className="inline-flex items-center gap-1">
                   Voted by{" "}
-                  <WavWordmark className="h-[0.8em] inline-block align-baseline text-zinc-950 dark:text-[#D4FF00]" />
+                  <WavWordmark className="h-[0.8em] inline-block align-baseline text-[#635BFF] dark:text-[#A89BFF]" />
                 </span>
               </div>
 
@@ -329,28 +329,28 @@ export default function SubUnitDetailClient({ slug }: SubUnitDetailClientProps) 
               <dl className="grid grid-cols-2 gap-y-3 gap-x-4 sm:gap-y-3.5 sm:gap-x-6 pt-4 sm:pt-5 border-t border-zinc-200/70 dark:border-white/10 text-xs font-mono">
                 <div className="min-w-0">
                   <dt className="text-zinc-500 dark:text-zinc-400">Formation</dt>
-                  <dd className="font-medium text-zinc-950 dark:text-white mt-0.5 break-words">
+                  <dd className="font-medium text-zinc-950 dark:text-white mt-0.5 wrap-break-word">
                     {taggedMembers.length} Members {leaderName ? `(Leader: ${leaderName})` : ""}
                   </dd>
                 </div>
 
                 <div className="min-w-0">
                   <dt className="text-zinc-500 dark:text-zinc-400">Debut Release</dt>
-                  <dd className="font-medium text-zinc-950 dark:text-white mt-0.5 break-words">
+                  <dd className="font-medium text-zinc-950 dark:text-white mt-0.5 wrap-break-word">
                     {unit.debutRelease}
                   </dd>
                 </div>
 
                 <div className="min-w-0">
                   <dt className="text-zinc-500 dark:text-zinc-400">Signature Track</dt>
-                  <dd className="font-medium text-zinc-950 dark:text-white mt-0.5 break-words">
+                  <dd className="font-medium text-zinc-950 dark:text-white mt-0.5 wrap-break-word">
                     &ldquo;{story.leadSingle}&rdquo;
                   </dd>
                 </div>
 
                 <div className="min-w-0">
                   <dt className="text-zinc-500 dark:text-zinc-400">Sound Concept</dt>
-                  <dd className="font-medium text-zinc-950 dark:text-white mt-0.5 break-words">
+                  <dd className="font-medium text-zinc-950 dark:text-white mt-0.5 wrap-break-word">
                     {unit.concept}
                   </dd>
                 </div>
@@ -363,7 +363,7 @@ export default function SubUnitDetailClient({ slug }: SubUnitDetailClientProps) 
                     href={relatedReleases[0].spotifyLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 min-h-8 [@media(pointer:coarse)]:min-h-11 text-xs font-mono font-bold text-zinc-950 dark:text-[#D4FF00] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] rounded-sm"
+                    className="inline-flex items-center gap-2 min-h-8 pointer-coarse:min-h-11 text-xs font-sans font-semibold text-[#635BFF] dark:text-[#A89BFF] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] rounded-sm"
                   >
                     <FaSpotify className="w-4 h-4 text-[#1DB954] shrink-0" aria-hidden="true" />
                     <span>Listen to &ldquo;{story.leadSingle}&rdquo; on Spotify</span>
@@ -385,13 +385,13 @@ export default function SubUnitDetailClient({ slug }: SubUnitDetailClientProps) 
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 lg:gap-14 text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-300">
             <div>
-              <h3 className="text-xs font-mono uppercase tracking-wider text-zinc-950 dark:text-[#D4FF00] font-bold mb-2">
+              <h3 className="text-xs font-sans uppercase tracking-wider text-[#635BFF] dark:text-[#A89BFF] font-semibold mb-2">
                 Grand Gravity Formation
               </h3>
               <p className="text-pretty max-w-[65ch]">{story.formationStory}</p>
             </div>
             <div>
-              <h3 className="text-xs font-mono uppercase tracking-wider text-zinc-950 dark:text-[#D4FF00] font-bold mb-2">
+              <h3 className="text-xs font-sans uppercase tracking-wider text-[#635BFF] dark:text-[#A89BFF] font-semibold mb-2">
                 Sound &amp; Impact
               </h3>
               <p className="text-pretty max-w-[65ch]">{story.legacyStory}</p>
@@ -428,7 +428,7 @@ export default function SubUnitDetailClient({ slug }: SubUnitDetailClientProps) 
               >
                 <Link
                   href={`/members/${member.slug}`}
-                  className="group block relative aspect-3/4.25 rounded-xl sm:rounded-2xl overflow-hidden bg-zinc-950 active:scale-[0.98] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+                  className="group block relative aspect-3/4.25 rounded-xl sm:rounded-2xl overflow-hidden bg-[#141224] active:scale-[0.98] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
                 >
                   <article className="relative w-full h-full">
                     {/* Portrait Photograph */}
@@ -506,7 +506,7 @@ export default function SubUnitDetailClient({ slug }: SubUnitDetailClientProps) 
                     {/* Album Info */}
                     <div className="space-y-1.5 sm:space-y-2.5 min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] sm:text-[11px] font-mono text-zinc-500">
-                        <span className="uppercase tracking-wider text-zinc-950 dark:text-[#D4FF00] font-bold">
+                        <span className="uppercase tracking-wider text-[#635BFF] dark:text-[#A89BFF] font-bold">
                           {album.type}
                         </span>
                         <span aria-hidden="true">&bull;</span>
@@ -527,7 +527,7 @@ export default function SubUnitDetailClient({ slug }: SubUnitDetailClientProps) 
                             href={album.spotifyLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 sm:gap-2 min-h-8 [@media(pointer:coarse)]:min-h-10 text-xs font-mono font-bold text-zinc-950 dark:text-[#D4FF00] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] rounded-sm"
+                            className="inline-flex items-center gap-1.5 sm:gap-2 min-h-8 pointer-coarse:min-h-10 text-xs font-sans font-semibold text-[#635BFF] dark:text-[#A89BFF] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] rounded-sm"
                           >
                             <FaSpotify className="h-4 w-4 text-[#1DB954] shrink-0" aria-hidden="true" />
                             <span>Stream on Spotify</span>
@@ -551,7 +551,7 @@ export default function SubUnitDetailClient({ slug }: SubUnitDetailClientProps) 
             </h2>
             <Link
               href="/sub-units"
-              className="nav-draw-link group/all text-xs font-mono uppercase tracking-[0.16em] font-bold text-zinc-950 dark:text-[#D4FF00] pb-0.5 inline-flex items-center gap-1.5 min-h-8 [@media(pointer:coarse)]:min-h-11 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] rounded-sm"
+              className="nav-draw-link group/all text-xs font-sans font-semibold tracking-wide text-[#635BFF] dark:text-[#A89BFF] pb-0.5 inline-flex items-center gap-1.5 min-h-8 pointer-coarse:min-h-11 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] rounded-sm"
             >
               <span>All {allUnits.length}</span>
               <span className="hidden sm:inline">Dimensions</span>
@@ -567,7 +567,7 @@ export default function SubUnitDetailClient({ slug }: SubUnitDetailClientProps) 
               <li key={other.id}>
                 <Link
                   href={`/sub-units/${other.slug}`}
-                  className="group block rounded-xl sm:rounded-2xl active:scale-[0.99] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+                  className="group block rounded-xl sm:rounded-2xl active:scale-[0.99] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
                 >
                   <article>
                     <div className="relative aspect-3/2 rounded-xl sm:rounded-2xl overflow-hidden bg-zinc-200/70 dark:bg-zinc-900">
@@ -582,7 +582,7 @@ export default function SubUnitDetailClient({ slug }: SubUnitDetailClientProps) 
                     </div>
 
                     <div className="mt-2 sm:mt-3 pt-2 sm:pt-2.5 border-t border-zinc-200/80 dark:border-white/10 space-y-1 sm:space-y-1.5">
-                      <h3 className="font-display font-bold text-sm sm:text-base lg:text-lg tracking-tight leading-snug text-balance text-zinc-950 dark:text-white transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-zinc-600 dark:[@media(hover:hover)_and_(pointer:fine)]:group-hover:text-[#D4FF00]">
+                      <h3 className="font-display font-bold text-sm sm:text-base lg:text-lg tracking-tight leading-snug text-balance text-[#181624] dark:text-[#F6F5FA] transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-[#635BFF] dark:[@media(hover:hover)_and_(pointer:fine)]:group-hover:text-[#A89BFF]">
                         {other.name}
                       </h3>
                       <p className="text-[10px] sm:text-[11px] font-mono text-zinc-600 dark:text-zinc-400 flex items-center justify-between gap-1.5 sm:gap-2">

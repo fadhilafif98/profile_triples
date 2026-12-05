@@ -407,6 +407,7 @@ export const DEFAULT_SEASONS = [
   "Atom02",
   "Binary02",
   "Cream02",
+  "Divine02",
 ];
 
 export const DEFAULT_CLASSES = [

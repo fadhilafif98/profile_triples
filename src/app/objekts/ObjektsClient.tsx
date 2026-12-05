@@ -383,7 +383,7 @@ export default function ObjektsClient({
   ].filter(Boolean).length;
 
   return (
-    <div className="bg-[#FAFAFA] dark:bg-[#08080A] text-zinc-950 dark:text-zinc-100 pt-20 sm:pt-24 lg:pt-28 pb-24 sm:pb-32 min-h-screen selection:bg-[#D4FF00] selection:text-black transition-colors">
+    <div className="bg-[#FCFCFE] dark:bg-[#0B0A14] text-[#181624] dark:text-[#F6F5FA] pt-20 sm:pt-24 lg:pt-28 pb-24 sm:pb-32 min-h-screen selection:bg-[#635BFF]/20 dark:selection:bg-[#A89BFF]/30 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumb items={[{ label: "Objekts Vault" }]} />
 
@@ -391,21 +391,21 @@ export default function ObjektsClient({
         <div className="mb-8 md:mb-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-display font-black tracking-tight text-zinc-950 dark:text-white leading-[1.05] sm:whitespace-nowrap">
+              <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-display font-black tracking-tight text-[#181624] dark:text-[#F6F5FA] leading-[1.05] sm:whitespace-nowrap">
                 <span>Objekts</span>{" "}
-                <span className="font-accent text-4xl xs:text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-normal text-zinc-950 dark:text-[#D4FF00] inline-block px-1">
+                <span className="font-accent text-4xl xs:text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-normal text-[#635BFF] dark:text-[#A89BFF] inline-block px-1">
                   Vault
                 </span>
               </h1>
-              <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 mt-2 max-w-2xl leading-relaxed pt-1">
+              <p className="text-base sm:text-lg text-[#66627A] dark:text-[#A39EB8] mt-2 max-w-2xl leading-relaxed pt-1">
                 Official physical and digital photocard archive from COSMO : the Gate. High-resolution front and back scans across all seasons, classes, and 24 members.
               </p>
             </div>
 
             {/* Dynamic Status Counter Pill */}
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200/80 dark:border-white/10 text-xs font-mono text-zinc-700 dark:text-zinc-300 w-fit shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-zinc-950 dark:bg-[#D4FF00] shrink-0" aria-hidden="true" />
-              <span className="font-bold text-zinc-950 dark:text-white">
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F3FA] dark:bg-white/5 border border-[#181624]/10 dark:border-white/10 text-xs font-mono text-[#66627A] dark:text-[#A39EB8] w-fit shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#635BFF] dark:bg-[#A89BFF] shrink-0" aria-hidden="true" />
+              <span className="font-bold text-[#181624] dark:text-[#F6F5FA]">
                 {loading ? "..." : `${displayCount.toLocaleString("en-US")} Objekts`}
               </span>
               {!loading && mergedDuplicateCount > 0 && (
@@ -428,12 +428,12 @@ export default function ObjektsClient({
               onClick={() => setSelectedMember("All")}
               aria-label="Show all 24 members"
               title="All Members (OT24)"
-              className="flex flex-col items-center gap-1.5 shrink-0 group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-[#D4FF00] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#08080A]"
+              className="flex flex-col items-center gap-1.5 shrink-0 group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0A14]"
             >
               <div
                 className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full p-0.5 transition-[transform,opacity,box-shadow] duration-200 ${
                   selectedMember === "All"
-                    ? "ring-2 ring-zinc-950 dark:ring-[#D4FF00] scale-105"
+                    ? "ring-2 ring-[#635BFF] dark:ring-[#A89BFF] scale-105"
                     : "opacity-80 hover:opacity-100"
                 }`}
               >
@@ -467,7 +467,7 @@ export default function ObjektsClient({
                   key={m.id}
                   type="button"
                   onClick={() => setSelectedMember(isSelected ? "All" : m.name)}
-                  className="flex flex-col items-center gap-1.5 shrink-0 group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-[#D4FF00] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#08080A]"
+                  className="flex flex-col items-center gap-1.5 shrink-0 group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0A14]"
                   title={`${m.name} (S${m.id})`}
                 >
                   <div
@@ -511,7 +511,7 @@ export default function ObjektsClient({
         </div>
 
         {/* ── 3. Unified Curator Control Bar (Filter Suite) ── */}
-        <div className="mb-8 p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#0D0D12] border border-zinc-200/80 dark:border-white/10 shadow-sm space-y-3 relative z-20">
+        <div className="mb-8 p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#141224] border border-[#181624]/10 dark:border-white/10 shadow-sm space-y-3 relative z-20">
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             {/* Season Dropdown */}
             <SeasonDropdown
@@ -556,7 +556,7 @@ export default function ObjektsClient({
                 placeholder="Search collection No. / member..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-9 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-white/10 text-xs sm:text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-[#D4FF00] transition-[box-shadow,color,background-color,border-color] font-mono"
+                className="w-full pl-10 pr-9 py-2 rounded-xl bg-[#F5F3FA] dark:bg-[#0B0A14] border border-[#181624]/10 dark:border-white/10 text-xs sm:text-sm text-[#181624] dark:text-[#F6F5FA] placeholder-[#66627A]/70 dark:placeholder-[#A39EB8]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF] transition-[box-shadow,color,background-color,border-color] font-sans"
               />
               {searchQuery && (
                 <button
@@ -583,10 +583,10 @@ export default function ObjektsClient({
                   if (selectedOnOffline !== "All") return;
                   setGroupVariants((prev) => !prev);
                 }}
-                className={`inline-flex items-center gap-2 min-h-8 pl-2 pr-2.5 py-1 rounded-full border transition-[background-color,border-color,color,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] ${
+                className={`inline-flex items-center gap-2 min-h-8 pl-2 pr-2.5 py-1 rounded-full border transition-[background-color,border-color,color,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] ${
                   selectedOnOffline !== "All"
-                    ? "opacity-55 cursor-not-allowed bg-zinc-100/80 dark:bg-white/[0.03] border-zinc-200/70 dark:border-white/10 text-zinc-500 dark:text-zinc-400"
-                    : "cursor-pointer active:scale-[0.98] motion-reduce:active:scale-100 bg-zinc-50 dark:bg-white/[0.04] border-zinc-200/90 dark:border-white/12 text-zinc-900 dark:text-zinc-100 hover:border-zinc-400 dark:hover:border-white/25"
+                    ? "opacity-55 cursor-not-allowed bg-[#F5F3FA] dark:bg-white/3 border-[#181624]/10 dark:border-white/10 text-[#66627A] dark:text-[#A39EB8]"
+                    : "cursor-pointer active:scale-[0.98] motion-reduce:active:scale-100 bg-[#F5F3FA] dark:bg-white/4 border-[#181624]/12 dark:border-white/12 text-[#181624] dark:text-[#F6F5FA] hover:border-[#635BFF]/40 dark:hover:border-[#A89BFF]/40"
                 }`}
                 title="Group matching Offline (A) and Online (Z) photocards into one card"
               >
@@ -594,14 +594,14 @@ export default function ObjektsClient({
                   aria-hidden="true"
                   className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors duration-200 ${
                     effectiveGrouping
-                      ? "bg-zinc-950 dark:bg-[#D4FF00]"
+                      ? "bg-[#635BFF] dark:bg-[#A89BFF]"
                       : "bg-zinc-300 dark:bg-zinc-700"
                   }`}
                 >
                   <span
                     className={`inline-block h-3 w-3 rounded-full shadow-xs transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
                       effectiveGrouping
-                        ? "translate-x-3.5 bg-white dark:bg-zinc-950"
+                        ? "translate-x-3.5 bg-white dark:bg-[#0B0A14]"
                         : "translate-x-0.5 bg-white dark:bg-zinc-200"
                     }`}
                   />
@@ -743,7 +743,7 @@ export default function ObjektsClient({
               {Array.from({ length: 15 }).map((_, i) => (
                 <div
                   key={i}
-                  className="group relative aspect-[1/1.55] rounded-xl sm:rounded-2xl md:rounded-3xl bg-zinc-100 dark:bg-[#0D0D12] border border-zinc-200/80 dark:border-white/5 overflow-hidden flex flex-col items-center justify-center p-3 sm:p-4 select-none shadow-sm"
+                  className="group relative aspect-[1/1.55] rounded-xl sm:rounded-2xl md:rounded-3xl bg-[#F5F3FA] dark:bg-[#141224] border border-[#181624]/8 dark:border-white/5 overflow-hidden flex flex-col items-center justify-center p-3 sm:p-4 select-none shadow-sm"
                 >
                   {/* Subtle top hairline rim bevel highlight */}
                   <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-black/5 dark:via-white/10 to-transparent pointer-events-none" />
@@ -770,37 +770,37 @@ export default function ObjektsClient({
                 </div>
               ))}
             </div>
-            <div className="mt-8 flex items-center justify-center gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-zinc-950 dark:bg-[#D4FF00] animate-ping" />
+            <div className="mt-8 flex items-center justify-center gap-2 text-xs font-mono text-[#66627A] dark:text-[#A39EB8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#635BFF] dark:bg-[#A89BFF] animate-ping" />
               <span>Indexing 11,400+ digital photocards...</span>
             </div>
           </div>
         ) : error ? (
           /* Error State */
-          <div className="p-12 text-center rounded-3xl bg-white dark:bg-[#0D0D12] border border-zinc-200/80 dark:border-white/10">
+          <div className="p-12 text-center rounded-3xl bg-white dark:bg-[#141224] border border-[#181624]/10 dark:border-white/10">
             <p className="font-mono text-sm text-rose-500 mb-4">{error}</p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-6 py-2.5 rounded-full bg-zinc-950 text-white hover:bg-black dark:bg-[#D4FF00] dark:text-black dark:hover:bg-[#E2FF33] text-xs font-mono font-bold"
+              className="px-6 py-2.5 rounded-full bg-[#635BFF] text-white hover:bg-[#5249F5] dark:bg-[#A89BFF] dark:text-[#0B0A14] dark:hover:bg-[#B8ADFF] text-xs font-sans font-semibold"
             >
               Retry
             </button>
           </div>
         ) : groupedEntries.length === 0 ? (
           /* Empty State */
-          <div className="p-16 text-center rounded-3xl bg-white dark:bg-[#0D0D12] border border-zinc-200/80 dark:border-white/10 shadow-sm">
-            <SearchX className="h-8 w-8 text-zinc-400 mx-auto mb-3 opacity-60" />
-            <h3 className="text-lg font-bold font-display text-zinc-900 dark:text-white">
+          <div className="p-16 text-center rounded-3xl bg-white dark:bg-[#141224] border border-[#181624]/10 dark:border-white/10 shadow-sm">
+            <SearchX className="h-8 w-8 text-[#66627A] mx-auto mb-3 opacity-60" />
+            <h3 className="text-lg font-bold font-display text-[#181624] dark:text-[#F6F5FA]">
               No Objekts Found
             </h3>
-            <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mt-1 max-w-md mx-auto">
+            <p className="text-xs font-mono text-[#66627A] dark:text-[#A39EB8] mt-1 max-w-md mx-auto">
               No photocards match the selected criteria. Try adjusting season, member, or search terms.
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-5 btn-magnetic inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-zinc-950 text-white hover:bg-black dark:bg-[#D4FF00] dark:text-black dark:hover:bg-[#E2FF33] text-xs font-mono font-bold"
+              className="mt-5 btn-magnetic inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#635BFF] text-white hover:bg-[#5249F5] dark:bg-[#A89BFF] dark:text-[#0B0A14] dark:hover:bg-[#B8ADFF] text-xs font-sans font-semibold"
             >
               <RotateCcw className="h-3 w-3" />
               <span>Reset Filters</span>
@@ -851,7 +851,7 @@ export default function ObjektsClient({
                       });
                     }}
                     disabled={currentPage === 1}
-                    className="flex items-center gap-1 px-4 py-2 rounded-full bg-white dark:bg-[#0D0D12] border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-700 dark:text-zinc-300 disabled:opacity-40 disabled:cursor-not-allowed hover:border-zinc-400 dark:hover:border-white/30 transition-colors shadow-sm"
+                    className="flex items-center gap-1 px-4 py-2 rounded-full bg-white dark:bg-[#141224] border border-[#181624]/10 dark:border-white/10 text-xs font-sans font-medium text-[#181624] dark:text-[#F6F5FA] disabled:opacity-40 disabled:cursor-not-allowed hover:border-[#635BFF]/40 dark:hover:border-[#A89BFF]/40 transition-colors shadow-sm"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     <span>Previous</span>
@@ -873,7 +873,7 @@ export default function ObjektsClient({
                       });
                     }}
                     disabled={currentPage === totalPages}
-                    className="flex items-center gap-1 px-4 py-2 rounded-full bg-white dark:bg-[#0D0D12] border border-zinc-200 dark:border-white/10 text-xs font-mono text-zinc-700 dark:text-zinc-300 disabled:opacity-40 disabled:cursor-not-allowed hover:border-zinc-400 dark:hover:border-white/30 transition-colors shadow-sm"
+                    className="flex items-center gap-1 px-4 py-2 rounded-full bg-white dark:bg-[#141224] border border-[#181624]/10 dark:border-white/10 text-xs font-sans font-medium text-[#181624] dark:text-[#F6F5FA] disabled:opacity-40 disabled:cursor-not-allowed hover:border-[#635BFF]/40 dark:hover:border-[#A89BFF]/40 transition-colors shadow-sm"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-3.5 w-3.5" />

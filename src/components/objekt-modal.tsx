@@ -6,8 +6,6 @@ import { motion, AnimatePresence } from "motion/react";
 import {
   X,
   ExternalLink,
-  RotateCw,
-  ShieldCheck,
   Copy,
   Check,
   ArrowRight,
@@ -15,7 +13,7 @@ import {
 import { Objekt, ObjektSide } from "@/types/objekt";
 import ObjektImage from "./objekt-image";
 import CosmoLogo from "./cosmo-logo";
-import { getClassBadgeStyle, getObjektCollectionSuffix } from "@/lib/objekts";
+import { getObjektCollectionSuffix } from "@/lib/objekts";
 import { getAllMembers, getMemberColor } from "@/lib/members";
 import { useObjektTilt } from "@/lib/objekt-tilt";
 import { useDialogA11y, useSafeReducedMotion } from "@/lib/a11y";
@@ -72,7 +70,6 @@ export default function ObjektModal({
 
   const activeObjekt = objekt ? (overrideVariant ?? objekt) : null;
   const hasMultipleVariants = Boolean(variants && variants.length > 1);
-  const badgeStyle = activeObjekt ? getClassBadgeStyle(activeObjekt.class) : null;
 
   // Match official member data (S-number, color, slug)
   const allMembers = getAllMembers();
@@ -119,53 +116,52 @@ export default function ObjektModal({
 
   return (
     <AnimatePresence>
-      {activeObjekt && badgeStyle && (
+      {activeObjekt && (
       <dialog
         key="objekt-modal-root"
         ref={modalRef}
         closedby="any"
         aria-labelledby="objekt-modal-title"
-        className="open:m-auto open:p-0 open:max-w-none open:max-h-none open:bg-transparent open:border-0 open:flex open:items-center open:justify-center open:overflow-visible open:overscroll-contain backdrop:bg-black/75 dark:backdrop:bg-black/85 backdrop:overflow-hidden backdrop:overscroll-contain focus:outline-none"
+        className="open:fixed open:inset-0 open:w-full open:h-dvh open:m-0 open:p-0 open:max-w-none open:max-h-none open:bg-transparent open:border-0 open:overflow-y-auto open:overscroll-contain backdrop:bg-[#080710]/88 backdrop:backdrop-blur-md backdrop:overflow-hidden backdrop:overscroll-contain focus:outline-none"
       >
-        {/* Modal Window — Editorial Collector's Atelier Frame (no outer scale() wrapping preserve-3d) */}
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
-          animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
-          transition={
-            shouldReduceMotion
-              ? { duration: 0.01 }
-              : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
-          }
-          className="relative w-[calc(100vw-1.5rem)] sm:w-[calc(100vw-2.5rem)] md:w-[calc(100vw-4rem)] max-w-lg md:max-w-4xl lg:max-w-5xl max-h-[92vh] bg-white dark:bg-[#0D0D12] border border-zinc-200/90 dark:border-white/10 rounded-3xl shadow-2xl shadow-zinc-950/15 dark:shadow-[0_25px_70px_rgba(0,0,0,0.85)] flex flex-col md:flex-row overflow-hidden text-zinc-950 dark:text-zinc-100"
+        {/* Floating Viewport Close Button */}
+        <button
+          type="button"
+          onClick={onClose}
+          className="fixed top-4 right-4 sm:top-6 sm:right-6 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 backdrop-blur-md transition-colors z-50 shadow-lg cursor-pointer"
+          aria-label="Close modal"
         >
-          {/* Close button */}
-          <button
-            type="button"
-            onClick={onClose}
-            className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-2.5 rounded-full bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-200 transition-colors z-40 shadow-sm border border-zinc-200/60 dark:border-white/10"
-            aria-label="Close modal"
+          <X className="h-4 w-4" />
+        </button>
+
+        {/* Full-Height Scrollable Centering Wrapper */}
+        <div
+          data-lenis-prevent
+          onClick={(e) => {
+            if (e.target === e.currentTarget) handleClose();
+          }}
+          className="min-h-full w-full flex items-center justify-center px-4 sm:px-6 md:px-8 pt-16 pb-8 md:py-10"
+        >
+          {/* Gallery Lightbox Layout: Floating 3D Photocard + Minimal Side Panel */}
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0.01 }
+                : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
+            }
+            className="relative w-full max-w-4xl lg:max-w-5xl flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8 lg:gap-14 pointer-events-auto"
           >
-            <X className="h-4 w-4" />
-          </button>
-
-          {/* ── Left Column: Atelier Showcase Pedestal (3D Flip Photocard) ── */}
-          <div className="w-full md:w-[46%] lg:w-[44%] p-5 sm:p-7 md:p-8 bg-zinc-50/90 dark:bg-[#08080A] flex flex-col items-center justify-between border-b md:border-b-0 md:border-r border-zinc-200/80 dark:border-white/10 shrink-0 relative bg-linear-to-b from-zinc-100/60 to-zinc-50/90 dark:from-white/2 dark:to-transparent">
-            {/* Ambient Radial Lighting Behind Card (zero blur filter repaint cost) */}
-            <div
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full pointer-events-none opacity-20 dark:opacity-15"
-              style={{
-                background: `radial-gradient(circle, ${memberColor} 0%, transparent 70%)`,
-              }}
-              aria-hidden="true"
-            />
-
-            {/* 3D Tilt + Flip Card Frame */}
-            <div
-              ref={tiltRef}
-              {...tiltHandlers}
-              className="objekt-tilt-stage group relative w-full max-w-65 sm:max-w-72.5 md:max-w-77.5 aspect-[1/1.55] select-none touch-pan-y z-10"
-            >
+            {/* ── Left Stage: Pure Floating 3D Photocard ── */}
+            <div className="w-full md:w-auto flex flex-col items-center justify-center shrink-0 relative">
+              {/* 3D Tilt + Flip Card Frame */}
+              <div
+                ref={tiltRef}
+                {...tiltHandlers}
+                className="objekt-tilt-stage group relative w-[min(260px,78vw)] sm:w-[290px] lg:w-[330px] aspect-[1/1.55] select-none touch-pan-y z-10"
+              >
               {/* Primary click-to-flip button sits in 2D stage layer so it never intersects 3D faces */}
               <button
                 type="button"
@@ -173,7 +169,7 @@ export default function ObjektModal({
                 aria-pressed={activeSide === "back"}
                 aria-label={`Flip ${activeObjekt.member} photocard to ${activeSide === "front" ? "back" : "front"} side`}
                 title="Click photo to flip front/back"
-                className="absolute inset-0 z-30 cursor-pointer rounded-2xl sm:rounded-3xl bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-[#D4FF00] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#08080A]"
+                className="absolute inset-0 z-30 cursor-pointer rounded-2xl sm:rounded-3xl bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0A14]"
               />
 
               {/* Pure 3D transform pivot: NO background/border here so nothing at Z=0 slices the rotating card */}
@@ -261,20 +257,13 @@ export default function ObjektModal({
 
                   {/* Back Side (Lazy mounted on first flip; never reuses front photo if back is missing) */}
                   <div
-                    className="absolute inset-0 w-full h-full rounded-2xl sm:rounded-3xl overflow-hidden bg-[#08080A] border border-black/10 dark:border-white/10 shadow-xl shadow-zinc-950/10 dark:shadow-[0_20px_50px_rgba(0,0,0,0.9)] isolate"
+                    className="absolute inset-0 w-full h-full rounded-2xl sm:rounded-3xl overflow-hidden bg-[#0B0A14] border border-black/10 dark:border-white/10 shadow-xl shadow-zinc-950/10 dark:shadow-[0_20px_50px_rgba(0,0,0,0.9)] isolate"
                     style={{
                       backfaceVisibility: "hidden",
                       WebkitBackfaceVisibility: "hidden",
                       transform: "rotateY(180deg) translateZ(1px)",
                     }}
                   >
-                    {/* Member Color Top Foil Line */}
-                    <div
-                      className="absolute top-0 inset-x-0 h-1 z-20 shadow-sm pointer-events-none"
-                      style={{ backgroundColor: memberColor }}
-                      aria-hidden="true"
-                    />
-
                     {hasFlipped || activeSide === "back" ? (
                       activeObjekt.backMedia && activeObjekt.backMedia !== activeObjekt.frontMedia ? (
                         <video
@@ -297,6 +286,8 @@ export default function ObjektModal({
                           member={activeObjekt.member}
                           slug={activeObjekt.slug}
                           side="back"
+                          objektClass={activeObjekt.class}
+                          accentColor={activeObjekt.backgroundColor || "#776968"}
                           fallbackSrc={
                             activeObjekt.backImage &&
                             activeObjekt.backImage !== activeObjekt.frontImage &&
@@ -308,7 +299,7 @@ export default function ObjektModal({
                         />
                       )
                     ) : (
-                      <div className="w-full h-full bg-[#08080A]" />
+                      <div className="w-full h-full bg-[#0B0A14]" />
                     )}
 
                     {/* Holographic Photocard Foil Overlay (active face only) */}
@@ -326,17 +317,17 @@ export default function ObjektModal({
               </div>
             </div>
 
-            {/* Showcase Stage Controls: Front/Back Pill + Format Variant Switcher + 3D Flip Hint */}
-            <div className="w-full flex flex-col items-center gap-2.5 pt-4 z-10">
+            {/* Floating Stage Controls: Front/Back Pill + Format Variant Switcher */}
+            <div className="w-full flex flex-col items-center gap-2.5 pt-5 z-10">
               <div className="flex flex-wrap items-center justify-center gap-2">
-                <div className="flex items-center p-1 rounded-full bg-zinc-200/70 dark:bg-white/10 border border-zinc-300/60 dark:border-white/10 shadow-inner">
+                <div className="flex items-center p-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 shadow-lg">
                   <button
                     type="button"
                     onClick={() => setActiveSide("front")}
-                    className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold transition-[background-color,color,box-shadow] ${
+                    className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold transition-[background-color,color,box-shadow] cursor-pointer ${
                       activeSide === "front"
-                        ? "bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white shadow-sm"
-                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white"
+                        ? "bg-white text-zinc-950 shadow-sm"
+                        : "text-white/70 hover:text-white"
                     }`}
                   >
                     Front
@@ -347,10 +338,10 @@ export default function ObjektModal({
                       setHasFlipped(true);
                       setActiveSide("back");
                     }}
-                    className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold transition-[background-color,color,box-shadow] ${
+                    className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold transition-[background-color,color,box-shadow] cursor-pointer ${
                       activeSide === "back"
-                        ? "bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white shadow-sm"
-                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white"
+                        ? "bg-white text-zinc-950 shadow-sm"
+                        : "text-white/70 hover:text-white"
                     }`}
                   >
                     Back
@@ -361,7 +352,7 @@ export default function ObjektModal({
                   <div
                     role="group"
                     aria-label="Switch edition format"
-                    className="flex items-center p-1 rounded-full bg-zinc-200/70 dark:bg-white/10 border border-zinc-300/60 dark:border-white/10 shadow-inner"
+                    className="flex items-center p-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 shadow-lg"
                   >
                     {variants.map((variant) => {
                       const suffix = getObjektCollectionSuffix(variant);
@@ -378,10 +369,10 @@ export default function ObjektModal({
                           type="button"
                           onClick={() => handleSwitchVariant(variant)}
                           aria-pressed={isActive}
-                          className={`px-3 py-1.5 rounded-full text-xs font-mono font-bold transition-[background-color,color,box-shadow] ${
+                          className={`px-3 py-1.5 rounded-full text-xs font-mono font-bold transition-[background-color,color,box-shadow] cursor-pointer ${
                             isActive
-                              ? "bg-zinc-950 text-white dark:bg-[#D4FF00] dark:text-black shadow-sm"
-                              : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white"
+                              ? "bg-[#A89BFF] text-[#0B0A14] shadow-sm"
+                              : "text-white/70 hover:text-white"
                           }`}
                         >
                           {suffix ? `${suffix} · ${formatLabel}` : formatLabel}
@@ -391,68 +382,50 @@ export default function ObjektModal({
                   </div>
                 )}
               </div>
-
-              <button
-                type="button"
-                onClick={toggleFlip}
-                className="flex items-center gap-1.5 text-[0.6875rem] font-mono text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors pt-0.5"
-              >
-                <RotateCw className="w-3 h-3 transition-transform group-hover:rotate-180" />
-                <span>Tap photocard to flip 3D</span>
-              </button>
             </div>
           </div>
 
-          {/* ── Right Column: Curator's Ledger & Spec Matrix ── */}
-          <div
-            data-lenis-prevent
-            className="w-full md:w-[54%] lg:w-[56%] p-5 sm:p-7 md:p-8 flex flex-col justify-between overflow-y-auto overscroll-contain max-h-[92vh] md:max-h-none space-y-6"
-          >
+          {/* ── Right Stage: Unboxed Editorial Dossier ── */}
+          <div className="w-full max-w-md md:w-96 lg:w-[420px] text-white space-y-6 shrink-0">
             <div className="space-y-5">
-              {/* Header Badges & Member Identity */}
-              <div>
-                <div className="flex items-center gap-2 flex-wrap mb-2.5">
-                  {/* Season Badge */}
-                  <span className="px-2.5 py-1 rounded-full text-[0.6875rem] font-mono font-bold uppercase tracking-wider bg-zinc-100 dark:bg-white/10 text-zinc-800 dark:text-zinc-200 border border-zinc-300/70 dark:border-white/15">
+              {/* Single-line Metadata Header */}
+              <div className="space-y-2.5">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-white/60 flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="text-white font-semibold">
                     {activeObjekt.season}
                   </span>
-
-                  {/* Class Badge */}
-                  <span
-                    className={`px-2.5 py-1 rounded-full text-[0.6875rem] font-mono font-bold uppercase tracking-wider border ${badgeStyle.bg} ${badgeStyle.text} ${badgeStyle.border}`}
-                  >
-                    {activeObjekt.class}
-                  </span>
-
-                  {/* Online/Offline Badge */}
+                  <span aria-hidden="true">&middot;</span>
+                  <span>{activeObjekt.class}</span>
                   {activeObjekt.onOffline && (
-                    <span className="px-2.5 py-1 rounded-full text-[0.625rem] font-mono uppercase bg-zinc-100 dark:bg-white/5 text-zinc-500 dark:text-zinc-400 border border-zinc-200 dark:border-white/5">
-                      {activeObjekt.onOffline}
-                    </span>
+                    <>
+                      <span aria-hidden="true">&middot;</span>
+                      <span>{activeObjekt.onOffline}</span>
+                    </>
                   )}
+                </p>
 
-                </div>
-
-                {/* Member Stage Name + Collection Number */}
-                <div className="flex items-baseline justify-between gap-3">
+                {/* Member Stage Name + Collection Number + Inline Copy */}
+                <div className="flex items-start justify-between gap-4">
                   <div>
                     <h2
                       id="objekt-modal-title"
-                      className="text-2xl sm:text-3xl lg:text-4xl font-display font-black text-zinc-950 dark:text-white tracking-tight"
+                      className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight leading-none"
                     >
                       {activeObjekt.member}
                       {memberData?.hangul && (
-                        <span className="text-sm font-normal text-zinc-500 dark:text-zinc-400 ml-2 font-display">
+                        <span
+                          lang="ko"
+                          className="text-sm font-normal text-white/55 ml-2 font-display"
+                        >
                           {memberData.hangul}
                         </span>
                       )}
                     </h2>
 
-                    {/* Member Profile Deep Link */}
                     {memberData && (
                       <Link
                         href={`/members/${memberData.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-sans text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors mt-1 group"
+                        className="inline-flex items-center gap-1 text-xs font-sans text-white/65 hover:text-white transition-colors mt-2 group"
                       >
                         <span>View {memberData.name}&apos;s profile</span>
                         <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
@@ -460,130 +433,94 @@ export default function ObjektModal({
                     )}
                   </div>
 
-                  <span className="text-lg sm:text-xl font-mono font-black text-zinc-900 dark:text-[#D4FF00] tracking-tight shrink-0">
-                    #{activeObjekt.collectionNo}
-                  </span>
-                </div>
-              </div>
-
-              {/* Curator Note / Description Box */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-zinc-100/60 dark:bg-white/3 border border-zinc-200/80 dark:border-white/10">
-                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed font-sans">
-                  {activeObjekt.description ||
-                    "Official tripleS collectible photocard on COSMO : the Gate. Collect Objekts to earn COMO and vote in Grand Gravity."}
-                </p>
-              </div>
-
-              {/* Spec Matrix Bento (Certificate Grid) */}
-              <div className="p-4 rounded-2xl bg-zinc-100/50 dark:bg-white/3 border border-zinc-200/80 dark:border-white/10 space-y-2 text-xs font-mono">
-                <div className="flex items-center justify-between py-1.5 border-b border-zinc-200/60 dark:border-white/5">
-                  <span className="text-zinc-500 dark:text-zinc-400">
-                    Collection No:
-                  </span>
-                  <span className="font-bold text-zinc-900 dark:text-white">
-                    #{activeObjekt.collectionNo}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between py-1.5 border-b border-zinc-200/60 dark:border-white/5">
-                  <span className="text-zinc-500 dark:text-zinc-400">
-                    Edition / Season:
-                  </span>
-                  <span className="text-zinc-900 dark:text-zinc-200 font-semibold">
-                    {activeObjekt.season}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between py-1.5 border-b border-zinc-200/60 dark:border-white/5">
-                  <span className="text-zinc-500 dark:text-zinc-400">Class:</span>
-                  <span className="text-zinc-900 dark:text-zinc-200 font-semibold">
-                    {activeObjekt.class}
-                  </span>
-                </div>
-
-                {activeObjekt.shortCode && (
-                  <div className="flex items-center justify-between py-1.5 border-b border-zinc-200/60 dark:border-white/5">
-                    <span className="text-zinc-500 dark:text-zinc-400">
-                      Short Code:
+                  <div className="inline-flex items-center gap-2 shrink-0">
+                    <span className="text-lg sm:text-xl font-mono font-black text-[#A89BFF] tracking-tight tabular-nums">
+                      #{activeObjekt.collectionNo}
                     </span>
-                    <span className="text-zinc-800 dark:text-zinc-300">
-                      {activeObjekt.shortCode}
-                    </span>
+                    <button
+                      type="button"
+                      onClick={handleCopyCode}
+                      aria-label="Copy Objekt code"
+                      title="Copy Objekt code"
+                      className="p-1.5 rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-[background-color,color,transform] active:scale-95 cursor-pointer"
+                    >
+                      {copied ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                    </button>
                   </div>
-                )}
+                </div>
+              </div>
 
-                <div className="flex items-center justify-between py-1.5 border-b border-zinc-200/60 dark:border-white/5">
-                  <span className="text-zinc-500 dark:text-zinc-400">
-                    COMO:
-                  </span>
-                  <span className="text-zinc-900 dark:text-[#D4FF00] font-bold">
-                    {activeObjekt.comoAmount ? `+${activeObjekt.comoAmount} COMO` : "+1 COMO"}
-                  </span>
+              {/* Unboxed Description */}
+              <p className="text-sm sm:text-[15px] text-white/75 leading-relaxed font-sans">
+                {activeObjekt.description ||
+                  "Official tripleS collectible photocard on COSMO : the Gate. Collect Objekts to earn COMO and vote in Grand Gravity."}
+              </p>
+
+              {/* Compact Unboxed 3-Column Key Facts Strip */}
+              <div className="grid grid-cols-3 gap-4 py-5 border-y border-white/12">
+                <div className="space-y-1 min-w-0">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+                    Short Code
+                  </p>
+                  <p className="font-mono text-xs sm:text-sm font-bold text-white truncate">
+                    {activeObjekt.shortCode || `#${activeObjekt.collectionNo}`}
+                  </p>
                 </div>
 
-                <div className="flex items-center justify-between py-1.5">
-                  <span className="text-zinc-500 dark:text-zinc-400">Slug:</span>
-                  <span className="text-zinc-700 dark:text-zinc-300 truncate max-w-45 sm:max-w-55">
-                    {activeObjekt.slug}
-                  </span>
+                <div className="space-y-1 min-w-0">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+                    COMO
+                  </p>
+                  <p className="font-mono text-xs sm:text-sm font-bold text-[#A89BFF] truncate">
+                    {activeObjekt.comoAmount
+                      ? `+${activeObjekt.comoAmount} COMO`
+                      : "+1 COMO"}
+                  </p>
+                </div>
+
+                <div className="space-y-1 min-w-0">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+                    Edition
+                  </p>
+                  <p className="font-mono text-xs sm:text-sm font-bold text-white capitalize truncate">
+                    {activeObjekt.onOffline || activeObjekt.class}
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* ── Verified Action Dock (Bottom Row) ── */}
-            <div className="pt-4 border-t border-zinc-200/80 dark:border-white/10">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full">
-                {/* 1. Verified + Copy Action Pill */}
-                <button
-                  type="button"
-                  onClick={handleCopyCode}
-                  className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl bg-zinc-100 hover:bg-zinc-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 text-xs font-mono font-medium border border-zinc-200/80 dark:border-white/10 transition-colors select-none active:scale-95"
-                  title="Copy Objekt code"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                      <span className="text-emerald-600 dark:text-emerald-400 font-bold">
-                        Copied!
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                      <span className="truncate">Verified</span>
-                      <Copy className="h-3 w-3 opacity-50 shrink-0 ml-0.5" />
-                    </>
-                  )}
-                </button>
+            {/* ── Cohesive 2-Button Action Dock ── */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <a
+                href="https://bit.ly/4hQegaj"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#A89BFF] hover:bg-[#B9AEFF] text-[#0B0A14] font-semibold py-3 px-5 text-xs font-mono transition-[background-color,transform] active:scale-[0.98]"
+              >
+                <CosmoLogo width={14} height={14} className="shrink-0" />
+                <span>COSMO App</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
+              </a>
 
-                {/* 2. Official COSMO App Link */}
-                <a
-                  href="https://bit.ly/4hQegaj"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-[#7C3AED] hover:bg-[#6D28D9] dark:bg-[#7C3AED] dark:hover:bg-[#6D28D9] text-white text-xs font-mono font-bold transition-[background-color,transform] shadow-sm active:scale-95 truncate text-center group"
-                >
-                  <CosmoLogo width={14} height={14} className="shrink-0" />
-                  <span className="truncate">COSMO App</span>
-                  <ExternalLink className="h-3 w-3 shrink-0 opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </a>
-
-                {/* 3. Apollo Cafe Explorer Link */}
-                <a
-                  href={`https://apollo.cafe/objekts?member=${encodeURIComponent(
-                    activeObjekt.member
-                  )}&season=${encodeURIComponent(activeObjekt.season)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl bg-zinc-950 hover:bg-black text-white dark:bg-white/10 dark:hover:bg-white/20 dark:text-white text-xs font-mono font-bold transition-[background-color,transform] border border-transparent dark:border-white/10 active:scale-95 truncate text-center group"
-                >
-                  <span className="truncate">Apollo Cafe</span>
-                  <ExternalLink className="h-3 w-3 shrink-0 opacity-70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </a>
-              </div>
+              <a
+                href={`https://apollo.cafe/objekts?member=${encodeURIComponent(
+                  activeObjekt.member
+                )}&season=${encodeURIComponent(activeObjekt.season)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/15 backdrop-blur-md font-semibold py-3 px-5 text-xs font-mono transition-[background-color,transform] active:scale-[0.98]"
+              >
+                <span>Apollo Cafe</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-70" />
+              </a>
             </div>
           </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </dialog>
       )}
     </AnimatePresence>

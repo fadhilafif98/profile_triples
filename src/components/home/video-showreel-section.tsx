@@ -69,7 +69,7 @@ export default function VideoShowreelSection() {
   return (
     <section
       ref={sectionRef}
-      className="video-scroll_wrap relative w-full bg-[#08080A] text-white overflow-x-clip"
+      className="video-scroll_wrap relative w-full bg-[#0B0A14] text-[#F6F5FA] overflow-x-clip"
     >
       <h2 className="sr-only">
         The Idol Of All Possibilities, tripleS Showreel
@@ -90,10 +90,10 @@ export default function VideoShowreelSection() {
         preload="none"
         title={
           <span className="flex flex-col items-center text-center select-none">
-            <span className="font-display font-medium text-[clamp(1.125rem,2.2vw,2rem)] tracking-[-0.025em] leading-[1.15] text-white/80 mb-[clamp(0.3rem,0.6vw,0.55rem)]">
+            <span className="font-display font-medium text-[clamp(1.125rem,2.2vw,2rem)] tracking-tight leading-[1.15] text-white/80 mb-[clamp(0.3rem,0.6vw,0.55rem)]">
               The Idol Of
             </span>
-            <span className="font-display font-extrabold text-[clamp(2.35rem,6.2vw,5.85rem)] tracking-[-0.04em] leading-[1.02] text-white whitespace-nowrap">
+            <span className="font-display font-extrabold text-[clamp(2rem,6.2vw,5.85rem)] tracking-[-0.04em] leading-[1.02] text-white whitespace-nowrap">
               All Possibilities
             </span>
           </span>
@@ -117,23 +117,23 @@ export default function VideoShowreelSection() {
             role="switch"
             aria-checked={!isMuted}
             onClick={toggleSound}
-            className="group pointer-events-auto inline-flex items-center gap-2 min-h-8 [@media(pointer:coarse)]:min-h-11 px-3.5 [@media(pointer:coarse)]:px-4 py-1.5 rounded-full bg-black/70 hover:bg-black/85 backdrop-blur-md border border-white/20 hover:border-white/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4FF00] transition-[background-color,border-color,transform] duration-200 text-[10px] sm:text-[11px] font-mono font-medium uppercase tracking-wider text-white shadow-xl cursor-pointer active:scale-95"
+            className="group pointer-events-auto inline-flex items-center gap-2 min-h-8 pointer-coarse:min-h-11 px-3.5 pointer-coarse:px-4 py-1.5 rounded-full bg-[#0B0A14]/70 hover:bg-[#0B0A14]/85 backdrop-blur-md border border-white/20 hover:border-white/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A89BFF] transition-[background-color,border-color,transform] duration-200 text-xs font-sans font-medium text-white shadow-xl cursor-pointer active:scale-95"
           >
-            <span className="text-zinc-300 group-hover:text-white transition-colors">
+            <span className="text-[#A39EB8] group-hover:text-white transition-colors">
               Sound
             </span>
             <span
               aria-hidden="true"
               className="w-7 h-3.5 rounded-full bg-zinc-800 border border-white/20 p-0.5 flex items-center transition-colors relative"
               style={{
-                backgroundColor: isMuted ? "rgba(39, 39, 42, 0.8)" : "#D4FF00",
+                backgroundColor: isMuted ? "rgba(39, 39, 42, 0.8)" : "#A89BFF",
               }}
             >
               <span
                 className={`w-2.5 h-2.5 rounded-full transition-transform duration-300 ${
                   isMuted
                     ? "bg-zinc-400 translate-x-0"
-                    : "bg-black translate-x-3.5"
+                    : "bg-[#0B0A14] translate-x-3.5"
                 }`}
               />
             </span>
@@ -143,7 +143,7 @@ export default function VideoShowreelSection() {
             href="https://www.youtube.com/watch?v=uqJ6GDJSyfY"
             target="_blank"
             rel="noopener noreferrer"
-            className="group pointer-events-auto inline-flex items-center gap-1.5 min-h-8 [@media(pointer:coarse)]:min-h-11 px-3.5 [@media(pointer:coarse)]:px-4 py-1.5 rounded-full bg-black/70 hover:bg-black/85 backdrop-blur-md border border-white/20 hover:border-white/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4FF00] text-zinc-300 hover:text-white font-mono text-[10px] sm:text-[11px] uppercase tracking-wider transition-[background-color,border-color,color,transform] duration-200 shadow-xl active:scale-95"
+            className="group pointer-events-auto inline-flex items-center gap-1.5 min-h-8 pointer-coarse:min-h-11 px-3.5 pointer-coarse:px-4 py-1.5 rounded-full bg-[#0B0A14]/70 hover:bg-[#0B0A14]/85 backdrop-blur-md border border-white/20 hover:border-white/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A89BFF] text-[#A39EB8] hover:text-white font-sans text-xs font-medium transition-[background-color,border-color,color,transform] duration-200 shadow-xl active:scale-95"
           >
             <span>Watch MV</span>
             <ArrowUpRight

@@ -52,8 +52,8 @@ export default function Navigation() {
           isAtHero
             ? "bg-transparent border-b border-transparent shadow-none backdrop-blur-none"
             : scrolled
-            ? "bg-white/90 dark:bg-[#0c0c10]/90 border-b border-zinc-200 dark:border-white/10 shadow-sm backdrop-blur-xl"
-            : "bg-white/80 dark:bg-[#0c0c10]/80 border-b border-zinc-200/80 dark:border-white/10 backdrop-blur-xl"
+            ? "bg-[#FCFCFE]/85 dark:bg-[#0B0A14]/85 border-b border-[#181624]/8 dark:border-white/10 shadow-sm backdrop-blur-xl"
+            : "bg-[#FCFCFE]/80 dark:bg-[#0B0A14]/80 border-b border-[#181624]/8 dark:border-white/10 backdrop-blur-xl"
         }`}
       >
         <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between transition-[height] duration-300 ${
@@ -62,9 +62,9 @@ export default function Navigation() {
           {/* Brand Mark (Left Aligned with Content Grid) */}
           <Link
             href="/"
-            aria-label="tripleS COSMOS - Return to home"
-            className={`flex items-center gap-2.5 sm:gap-3 transition-colors group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-[#D4FF00] ${
-              isAtHero ? "text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]" : "text-zinc-900 dark:text-white"
+            aria-label="tripleS - Return to home"
+            className={`flex items-center gap-2.5 sm:gap-3 transition-colors group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF] ${
+              isAtHero ? "text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]" : "text-[#181624] dark:text-[#F6F5FA]"
             }`}
           >
             <div className={`transition-[width,height,transform] duration-300 group-hover:scale-110 shrink-0 ${
@@ -79,22 +79,11 @@ export default function Navigation() {
                 loop={false}
               />
             </div>
-            <div className="flex items-baseline gap-1.5">
-              <span className={`font-extrabold tracking-tight font-display transition-[font-size] duration-300 ${
-                scrolled ? "text-base sm:text-lg" : "text-lg sm:text-2xl"
-              }`}>
-                tripleS
-              </span>
-              <span
-                className={`font-mono tracking-widest uppercase transition-[font-size,color] duration-300 ${
-                  scrolled ? "text-[9px] sm:text-[10px]" : "text-[10px] sm:text-xs"
-                } ${
-                  isAtHero ? "text-zinc-300" : "text-zinc-400 dark:text-zinc-500"
-                }`}
-              >
-                COSMOS
-              </span>
-            </div>
+            <span className={`font-extrabold tracking-tight font-display transition-[font-size] duration-300 ${
+              scrolled ? "text-base sm:text-lg" : "text-lg sm:text-2xl"
+            }`}>
+              tripleS
+            </span>
           </Link>
 
           {/* Desktop Navigation Items with WAV Doodle Hover & Active Indicators */}
@@ -105,11 +94,11 @@ export default function Navigation() {
 
                 const itemStyle = isAtHero
                   ? isActive
-                    ? "text-white font-bold drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]"
-                    : "text-zinc-200 hover:text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]"
+                    ? "text-white font-semibold drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]"
+                    : "text-white/85 hover:text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]"
                   : isActive
-                  ? "text-zinc-950 dark:text-[#D4FF00] font-bold"
-                  : "text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white"
+                  ? "text-[#635BFF] dark:text-[#A89BFF] font-semibold"
+                  : "text-[#66627A] dark:text-[#A39EB8] hover:text-[#181624] dark:hover:text-[#F6F5FA]"
 
                 return (
                   <li key={link.name} className="relative">
@@ -118,8 +107,8 @@ export default function Navigation() {
                       aria-current={isActive ? "page" : undefined}
                       onMouseEnter={() => setHoveredLink(link.href)}
                       onMouseLeave={() => setHoveredLink(null)}
-                      className={`relative inline-flex flex-col items-center tracking-wider uppercase transition-colors duration-200 py-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-[#D4FF00] ${
-                        scrolled ? "text-xs" : "text-[13px] font-semibold"
+                      className={`relative inline-flex flex-col items-center tracking-normal transition-colors duration-200 py-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF] ${
+                        scrolled ? "text-sm font-medium" : "text-[15px] font-medium"
                       } ${itemStyle}`}
                     >
                       <span className="relative z-10">{link.name}</span>
@@ -130,8 +119,8 @@ export default function Navigation() {
                           layoutId="navbar-active-wav"
                           className={`absolute -bottom-2 -inset-x-1 h-2.5 pointer-events-none ${
                             isAtHero
-                              ? "text-[#D4FF00] drop-shadow-[0_0_8px_rgba(212,255,0,0.7)]"
-                              : "text-zinc-950 dark:text-[#D4FF00] dark:drop-shadow-[0_0_8px_rgba(212,255,0,0.5)]"
+                              ? "text-[#A89BFF] drop-shadow-[0_0_8px_rgba(168,155,255,0.7)]"
+                              : "text-[#635BFF] dark:text-[#A89BFF] dark:drop-shadow-[0_0_8px_rgba(168,155,255,0.5)]"
                           }`}
                           transition={
                             shouldReduceMotion
@@ -154,7 +143,7 @@ export default function Navigation() {
                             className={`absolute -bottom-2 -inset-x-1 h-2.5 pointer-events-none ${
                               isAtHero
                                 ? "text-white/80 drop-shadow-[0_0_6px_rgba(255,255,255,0.6)]"
-                                : "text-zinc-500 dark:text-[#D4FF00]/80"
+                                : "text-[#635BFF]/75 dark:text-[#A89BFF]/80"
                             }`}
                           >
                             <WavDoodle animate={true} strokeWidth={2.0} variant={link.href} />
@@ -172,30 +161,8 @@ export default function Navigation() {
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             {/* Theme Toggle */}
             <div className={isAtHero ? "hidden sm:block" : "block"}>
-              <ThemeToggle
-                className={
-                  isAtHero
-                    ? "bg-black/35 border-white/20 text-white hover:bg-black/55 hover:text-white backdrop-blur-md shadow-md"
-                    : ""
-                }
-              />
+              <ThemeToggle variant={isAtHero ? "hero" : "default"} />
             </div>
-
-            {/* Desktop Vault CTA Button */}
-            <Link
-              href="/objekts"
-              aria-label="Explore Objekts Vault"
-              className={`hidden lg:inline-flex btn-magnetic group items-center gap-1.5 rounded-full font-mono font-bold uppercase tracking-wider transition-[background-color,color,box-shadow,padding,transform] duration-300 shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-[#D4FF00] ${
-                scrolled ? "px-4 py-1.5 text-[11px]" : "px-5 py-2 text-xs"
-              } ${
-                isAtHero
-                  ? "bg-white/90 hover:bg-white text-zinc-950 shadow-xl"
-                  : "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-[#D4FF00] dark:hover:bg-[#E2FF33] dark:text-black dark:shadow-[0_0_20px_rgba(212,255,0,0.25)]"
-              }`}
-            >
-              <span>Vault</span>
-              <span className="btn-arrow text-xs font-bold transition-transform" aria-hidden="true">↗</span>
-            </Link>
 
             {/* Mobile / Tablet Menu Trigger (< lg) */}
             <button
@@ -205,10 +172,10 @@ export default function Navigation() {
               aria-expanded={isOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-              className={`lg:hidden p-2 sm:p-2.5 rounded-full transition-[background-color,border-color,color,transform] duration-300 active:scale-95 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-[#D4FF00] ${
+              className={`lg:hidden p-2 sm:p-2.5 rounded-full transition-[background-color,border-color,color,transform] duration-300 active:scale-95 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF] ${
                 isAtHero
                   ? "bg-black/40 border border-white/20 text-white backdrop-blur-md"
-                  : "bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white"
+                  : "bg-[#F5F3FA] dark:bg-[#141224] border border-[#181624]/8 dark:border-white/10 text-[#181624] dark:text-[#F6F5FA]"
               }`}
             >
               {isOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
@@ -237,16 +204,16 @@ export default function Navigation() {
                   ? { duration: 0.01 }
                   : { type: "spring", damping: 24, stiffness: 140 }
               }
-              className="h-full w-full bg-white/95 dark:bg-[#07070a]/95 border-l border-zinc-200 dark:border-white/10 shadow-2xl backdrop-blur-2xl"
+              className="h-full w-full bg-[#FCFCFE]/95 dark:bg-[#0B0A14]/95 border-l border-[#181624]/8 dark:border-white/10 shadow-2xl backdrop-blur-2xl"
             >
               <div
                 data-lenis-prevent
                 className="flex flex-col h-full py-8 px-6 justify-between overflow-y-auto overscroll-contain"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-8 pb-5 border-b border-zinc-200 dark:border-white/10">
+                  <div className="flex items-center justify-between mb-8 pb-5 border-b border-[#181624]/8 dark:border-white/10">
                     <div className="flex items-center gap-3">
-                      <div className="text-zinc-900 dark:text-white">
+                      <div className="text-[#181624] dark:text-[#F6F5FA]">
                         <AnimatedLogo
                           width={34}
                           height={34}
@@ -257,16 +224,16 @@ export default function Navigation() {
                         />
                       </div>
                       <div>
-                        <p className="text-lg font-bold tracking-tight text-zinc-950 dark:text-white font-display">
+                        <p className="text-lg font-bold tracking-tight text-[#181624] dark:text-[#F6F5FA] font-display">
                           tripleS
                         </p>
-                        <p className="text-[0.6875rem] font-mono text-zinc-500">The Idol of All Possibilities</p>
+                        <p className="text-[0.6875rem] font-mono text-[#66627A] dark:text-[#A39EB8]">The Idol of All Possibilities</p>
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={closeMenu}
-                      className="p-2 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-[#D4FF00]"
+                      className="p-2 rounded-full bg-[#F5F3FA] dark:bg-[#141224] text-[#66627A] dark:text-[#A39EB8] hover:text-[#181624] dark:hover:text-[#F6F5FA] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF]"
                       aria-label="Close navigation menu"
                     >
                       <X className="h-5 w-5" aria-hidden="true" />
@@ -279,9 +246,9 @@ export default function Navigation() {
                         href="/"
                         onClick={closeMenu}
                         aria-current={pathname === "/" ? "page" : undefined}
-                        className="flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-[#D4FF00]"
+                        className="flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-sm font-medium text-[#66627A] dark:text-[#A39EB8] hover:text-[#181624] dark:hover:text-[#F6F5FA] hover:bg-[#F5F3FA] dark:hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF]"
                       >
-                        <Home className="h-4 w-4 text-zinc-400" aria-hidden="true" />
+                        <Home className="h-4 w-4 text-[#66627A] dark:text-[#A39EB8]" aria-hidden="true" />
                         <span>Home</span>
                       </Link>
                     </li>
@@ -302,16 +269,16 @@ export default function Navigation() {
                             href={item.href}
                             onClick={closeMenu}
                             aria-current={isActive ? "page" : undefined}
-                            className={`flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-[#D4FF00] ${
+                            className={`flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF] ${
                               isActive
-                                ? "bg-zinc-900 text-white dark:bg-white/15 dark:text-white font-semibold"
-                                : "text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5"
+                                ? "bg-[#635BFF]/10 text-[#635BFF] dark:bg-[#A89BFF]/15 dark:text-[#A89BFF] font-semibold"
+                                : "text-[#66627A] dark:text-[#A39EB8] hover:text-[#181624] dark:hover:text-[#F6F5FA] hover:bg-[#F5F3FA] dark:hover:bg-white/5"
                             }`}
                           >
-                            <IconComponent className="h-4 w-4 text-zinc-400" aria-hidden="true" />
+                            <IconComponent className={`h-4 w-4 ${isActive ? "text-[#635BFF] dark:text-[#A89BFF]" : "text-[#66627A] dark:text-[#A39EB8]"}`} aria-hidden="true" />
                             <span>{item.name}</span>
                             {isActive && (
-                              <div className="ml-auto w-9 h-2.5 text-[#D4FF00] shrink-0">
+                              <div className="ml-auto w-9 h-2.5 text-[#635BFF] dark:text-[#A89BFF] shrink-0">
                                 <WavDoodle animate={false} strokeWidth={2.4} variant={item.href} />
                               </div>
                             )}

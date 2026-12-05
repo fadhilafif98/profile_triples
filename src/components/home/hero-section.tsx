@@ -3,16 +3,26 @@
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type MouseEvent } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { motion, useMotionValue, useSpring } from "motion/react"
 import WavWordmark from "@/components/wav-wordmark"
 import { getHeroCoverImageUrl } from "@/lib/members"
 import { useIsDarkMode } from "@/lib/theme"
+import type { Album } from "@/types/album"
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  latestAlbum?: Album
+}
+
+export default function HeroSection({ latestAlbum }: HeroSectionProps) {
   const isDark = useIsDarkMode()
-  const imageRef = useRef<HTMLDivElement>(null)
   const darkLayerRef = useRef<HTMLDivElement>(null)
   const prevDarkRef = useRef<boolean | null>(null)
   const reduceMotionRef = useRef(false)
+
+  const parallaxX = useMotionValue(0)
+  const parallaxY = useMotionValue(0)
+  const smoothX = useSpring(parallaxX, { stiffness: 120, damping: 24 })
+  const smoothY = useSpring(parallaxY, { stiffness: 120, damping: 24 })
 
   useEffect(() => {
     if (typeof window === "undefined") return
@@ -88,18 +98,20 @@ export default function HeroSection() {
     })
   }, [isDark])
 
-  // Subtle natural mouse movement for photographic depth (disabled on reduced motion & touch)
+  // Subtle spring-physics mouse movement for photographic depth (disabled on reduced motion & touch)
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
-    if (reduceMotionRef.current || !imageRef.current || window.innerWidth < 1024) return
+    if (reduceMotionRef.current || window.innerWidth < 1024) return
     const rect = e.currentTarget.getBoundingClientRect()
     const x = (e.clientX - rect.left) / rect.width - 0.5
     const y = (e.clientY - rect.top) / rect.height - 0.5
-    imageRef.current.style.transform = `translate3d(${(x * 12).toFixed(2)}px, ${(y * 12).toFixed(2)}px, 0) scale(1.03)`
+    parallaxX.set(x * 12)
+    parallaxY.set(y * 12)
   }
 
   const handleMouseLeave = () => {
-    if (reduceMotionRef.current || !imageRef.current) return
-    imageRef.current.style.transform = "translate3d(0px, 0px, 0) scale(1.01)"
+    if (reduceMotionRef.current) return
+    parallaxX.set(0)
+    parallaxY.set(0)
   }
 
   return (
@@ -110,10 +122,10 @@ export default function HeroSection() {
       className="relative h-dvh min-h-dvh w-full flex flex-col justify-end overflow-hidden select-none bg-zinc-950"
     >
       {/* Full-Viewport 24-Member Group Portrait */}
-      <div
-        ref={imageRef}
+      <motion.div
         aria-hidden="true"
-        className="absolute inset-0 z-0 scale-[1.01] origin-center transition-transform duration-700 ease-out motion-reduce:transition-none"
+        style={{ x: smoothX, y: smoothY, scale: 1.02 }}
+        className="absolute inset-0 z-0 origin-center"
       >
         {/* Light mode full-group portrait (LCP candidate, stays opaque underneath) */}
         <Image
@@ -145,14 +157,14 @@ export default function HeroSection() {
         </div>
 
         {/* Top Vignette: Preserves fixed navbar legibility */}
-        <div className="absolute inset-x-0 top-0 h-36 sm:h-44 bg-linear-to-b from-black/85 via-black/40 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-36 sm:h-44 bg-linear-to-b from-[#0B0A14]/60 via-[#0B0A14]/20 to-transparent pointer-events-none" />
 
         {/* Subtle Ambient Scrim */}
-        <div className="absolute inset-0 bg-black/20 pointer-events-none" />
+        <div className="absolute inset-0 bg-[#0B0A14]/10 pointer-events-none" />
 
         {/* Optical Contrast Well: Keeps lower-third typography legible without hiding member styling */}
-        <div className="absolute inset-x-0 bottom-0 h-[48vh] sm:h-[42vh] bg-linear-to-t from-black/90 via-black/50 to-transparent pointer-events-none" />
-      </div>
+        <div className="absolute inset-x-0 bottom-0 h-[44vh] sm:h-[38vh] bg-linear-to-t from-[#0B0A14]/65 via-[#0B0A14]/20 to-transparent pointer-events-none" />
+      </motion.div>
 
       {/* Screen Reader Group Roster Context */}
       <div className="sr-only">
@@ -168,51 +180,67 @@ export default function HeroSection() {
           className="hero-eyebrow hero-rise mb-1.5 sm:mb-2.5"
           style={{ "--hero-delay": "80ms" } as CSSProperties}
         >
-          <p className="text-[11px] sm:text-sm font-mono tracking-[0.2em] uppercase text-zinc-300/90 font-medium flex items-center gap-2">
+          <p className="text-xs sm:text-sm font-sans tracking-[0.14em] uppercase text-white/90 font-medium flex items-center gap-2">
             <span>The Idol of All Possibilities</span>
             <span className="text-white/40" aria-hidden="true">&bull;</span>
-            <span className="font-sans font-normal tracking-normal text-zinc-300" lang="ko">트리플에스</span>
+            <span className="font-sans font-normal tracking-normal text-white/90" lang="ko">트리플에스</span>
           </p>
         </div>
 
         <h1
           id="hero-main-heading"
-          className="hero-main-title hero-rise text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.5rem] 2xl:text-[7.5rem] font-black tracking-[-0.04em] leading-[0.9] sm:leading-[0.88] font-display text-white select-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]"
+          className="hero-main-title hero-rise text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.5rem] 2xl:text-[7.5rem] font-black tracking-[-0.04em] leading-[0.9] sm:leading-[0.88] font-display text-white select-none drop-shadow-[0_4px_24px_rgba(11,10,20,0.55)]"
           style={{ "--hero-delay": "160ms" } as CSSProperties}
         >
           tripleS
         </h1>
 
+        <div
+          className="hero-rise mt-5 sm:mt-8 h-0.5 w-full bg-linear-to-r from-[#17A7FE] via-[#C084FC] via-50% to-[#FF95C8] opacity-85 rounded-full"
+          style={{ "--hero-delay": "220ms" } as CSSProperties}
+          aria-hidden="true"
+        />
+
         <nav
           aria-label="Hero Dimension Quick Links"
-          className="hero-bottom-bar hero-rise mt-5 sm:mt-8 pt-3.5 sm:pt-5 border-t border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 text-xs font-mono text-zinc-300"
+          className="hero-bottom-bar hero-rise pt-3.5 sm:pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 text-sm font-sans text-white/90"
           style={{ "--hero-delay": "240ms" } as CSSProperties}
         >
-          <div className="flex items-center gap-2.5">
-            <span
-              className="w-1.5 h-1.5 rounded-full bg-[#D4FF00] shrink-0"
-              aria-hidden="true"
-            />
-            <span className="tracking-widest uppercase font-semibold text-white text-[11px] sm:text-xs">
-              ASSEMBLE24 &bull; 24 MEMBERS
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4 text-zinc-300">
-            <span className="text-[11px] tracking-wider text-zinc-300/85 hidden md:inline-flex items-center gap-2">
-              <span>S1 SeoYeon — S24 JiYeon</span>
-              <span className="text-white/35" aria-hidden="true">&bull;</span>
-              <span>MODHAUS</span>
-            </span>
-            <WavWordmark className="h-3.5 text-white/90 hidden sm:inline-block" />
+          <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/members"
-              className="group inline-flex items-center gap-2 text-white hover:text-[#D4FF00] focus-visible:text-[#D4FF00] focus-visible:outline-2 focus-visible:outline-[#D4FF00] focus-visible:outline-offset-2 rounded-sm transition-colors font-medium underline underline-offset-4 pointer-events-auto text-xs"
+              className="inline-flex items-center gap-2 bg-white/95 text-[#181624] hover:bg-white rounded-full px-5 py-2.5 text-sm font-semibold shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[#A89BFF] focus-visible:outline-offset-2 pointer-events-auto"
             >
-              <span>Explore All 24 Members</span>
-              <span aria-hidden="true" className="inline-block transition-transform duration-200 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:transform-none">&rarr;</span>
+              <span>Meet the 24 Members</span>
+              <span aria-hidden="true">&rarr;</span>
             </Link>
+            <WavWordmark className="h-3.5 text-white/90 hidden sm:inline-block" />
           </div>
+
+          {latestAlbum && (
+            <Link
+              href={`/albums#${latestAlbum.id}`}
+              className="group inline-flex items-center gap-3 bg-white/15 hover:bg-white/20 backdrop-blur-md border border-white/25 rounded-2xl p-1.5 pr-4 transition-colors pointer-events-auto focus-visible:outline-2 focus-visible:outline-[#A89BFF] focus-visible:outline-offset-2 self-start sm:self-auto"
+            >
+              <div className="relative w-9 h-9 rounded-xl overflow-hidden shrink-0 bg-[#141224]">
+                <Image
+                  src={latestAlbum.cover}
+                  alt={latestAlbum.title}
+                  fill
+                  sizes="36px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex flex-col text-left">
+                <span className="text-[10px] font-sans uppercase tracking-wider text-white/75 leading-tight">
+                  Latest Release
+                </span>
+                <span className="text-xs sm:text-sm font-semibold text-white leading-tight line-clamp-1">
+                  {latestAlbum.title}
+                </span>
+              </div>
+            </Link>
+          )}
         </nav>
       </div>
     </section>

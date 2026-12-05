@@ -444,7 +444,7 @@ export default function MemberProfileClient({
   }
 
   return (
-    <div className="min-h-dvh bg-[#FAFAFA] dark:bg-[#08080A] text-zinc-950 dark:text-zinc-100 selection:bg-[#D4FF00] selection:text-black transition-colors pt-20 sm:pt-24 lg:pt-28">
+    <div className="min-h-dvh bg-[#FCFCFE] dark:bg-[#0B0A14] text-[#181624] dark:text-[#F6F5FA] selection:bg-[#635BFF] selection:text-white dark:selection:bg-[#A89BFF] dark:selection:text-[#0B0A14] transition-colors pt-20 sm:pt-24 lg:pt-28">
       {/* ── 1. Top Breadcrumb & Prev/Next Switcher ── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumb
@@ -456,7 +456,7 @@ export default function MemberProfileClient({
             <div className="flex items-center justify-between w-full sm:w-auto gap-2">
               <Link
                 href={`/members/${prevMember.slug}`}
-                className="btn-magnetic flex items-center gap-1.5 min-h-8 px-3 py-1.5 rounded-full bg-white dark:bg-[#0D0D12] border border-zinc-200 dark:border-white/10 hover:border-zinc-400 dark:hover:border-white/30 text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-[#D4FF00] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#08080A]"
+                className="btn-magnetic flex items-center gap-1.5 min-h-8 px-3 py-1.5 rounded-full bg-white dark:bg-[#141224] border border-[#181624]/10 dark:border-white/10 hover:border-[#635BFF]/40 dark:hover:border-[#A89BFF]/40 text-xs font-mono text-[#66627A] dark:text-[#A39EB8] hover:text-[#181624] dark:hover:text-[#F6F5FA] transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0A14]"
                 title={`Previous: S${prevMember.id} ${prevMember.name}`}
               >
                 <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -475,7 +475,7 @@ export default function MemberProfileClient({
 
               <Link
                 href={`/members/${nextMember.slug}`}
-                className="btn-magnetic flex items-center gap-1.5 min-h-8 px-3 py-1.5 rounded-full bg-white dark:bg-[#0D0D12] border border-zinc-200 dark:border-white/10 hover:border-zinc-400 dark:hover:border-white/30 text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-[#D4FF00] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#08080A]"
+                className="btn-magnetic flex items-center gap-1.5 min-h-8 px-3 py-1.5 rounded-full bg-white dark:bg-[#141224] border border-[#181624]/10 dark:border-white/10 hover:border-[#635BFF]/40 dark:hover:border-[#A89BFF]/40 text-xs font-mono text-[#66627A] dark:text-[#A39EB8] hover:text-[#181624] dark:hover:text-[#F6F5FA] transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0A14]"
                 title={`Next: S${nextMember.id} ${nextMember.name}`}
               >
                 <span>S{nextMember.id < 10 ? `0${nextMember.id}` : nextMember.id}</span>
@@ -515,7 +515,7 @@ export default function MemberProfileClient({
                     setGifActivated(true)
                   }
                 }}
-                className="spotlight-card group relative block text-left aspect-3/4 w-full max-w-120 mx-auto rounded-2xl overflow-hidden shadow-md border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-[#0D0D12] cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-[#D4FF00]"
+                className="spotlight-card group relative block text-left aspect-3/4 w-full max-w-120 mx-auto rounded-2xl overflow-hidden shadow-md border border-[#181624]/10 dark:border-white/10 bg-[#F5F3FA] dark:bg-[#141224] cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF]"
                 aria-label={`Enlarge official portrait photo of ${member.name}`}
               >
                 {/* Signature Member Color Strip */}
@@ -704,7 +704,7 @@ export default function MemberProfileClient({
                       <Link
                         key={u.slug}
                         href={`/sub-units/${u.slug}`}
-                        className="inline-flex items-center gap-1.5 min-h-8 px-3 py-1.5 rounded-lg bg-white dark:bg-[#0D0D12] hover:bg-zinc-100 dark:hover:bg-white/10 border border-zinc-200/80 dark:border-white/10 text-xs font-mono font-medium text-zinc-800 dark:text-zinc-200 transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-[#D4FF00] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#08080A]"
+                        className="inline-flex items-center gap-1.5 min-h-8 px-3 py-1.5 rounded-lg bg-white dark:bg-[#141224] hover:bg-[#F5F3FA] dark:hover:bg-white/10 border border-[#181624]/10 dark:border-white/10 text-xs font-sans font-semibold text-[#181624] dark:text-[#F6F5FA] transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0A14]"
                         title={isLeader ? `${u.name} (Official Leader)` : u.name}
                       >
                         <span
@@ -715,7 +715,7 @@ export default function MemberProfileClient({
                         <span>{u.name.replace(/\s*\([^)]*\)/, "")}</span>
                         {isLeader && (
                           <Crown
-                            className="w-3 h-3 text-amber-500 dark:text-[#D4FF00] shrink-0"
+                            className="w-3 h-3 text-[#635BFF] dark:text-[#A89BFF] shrink-0"
                             aria-hidden="true"
                           />
                         )}
@@ -733,7 +733,7 @@ export default function MemberProfileClient({
               <div className="pt-2">
                 <Link
                   href={`/objekts?member=${encodeURIComponent(member.name)}`}
-                  className="btn-magnetic inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-zinc-950 text-white hover:bg-black dark:bg-[#D4FF00] dark:text-black dark:hover:bg-[#E2FF33] font-mono font-bold text-xs shadow-sm transition-transform active:scale-95"
+                  className="btn-magnetic inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#635BFF] text-white hover:bg-[#5249F5] dark:bg-[#A89BFF] dark:text-[#0B0A14] dark:hover:bg-[#B8ADFF] font-sans font-semibold text-xs shadow-sm transition-transform active:scale-95"
                 >
                   <TriplesLogo width={16} height={16} strokeWidth={200} className="shrink-0" />
                   <span>Explore {member.name} Objekts Vault</span>
@@ -746,12 +746,12 @@ export default function MemberProfileClient({
       </section>
 
       {/* ── 3. Career Trajectory & Archival Lore (Act 2: 2-Column Balanced Section) ── */}
-      <section className="py-14 md:py-20 border-b border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#08080A]">
+      <section className="py-14 md:py-20 border-b border-[#181624]/8 dark:border-white/10 bg-white dark:bg-[#0B0A14]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
             <h2 className="text-2xl sm:text-3xl font-display font-black text-zinc-950 dark:text-white tracking-tight flex items-baseline gap-2.5">
               <span>Career &amp;</span>
-              <span className="font-accent text-xl sm:text-2xl font-normal text-zinc-500 dark:text-zinc-400">
+              <span className="font-accent text-xl sm:text-2xl font-normal text-[#635BFF] dark:text-[#A89BFF]">
                 Facts
               </span>
             </h2>
@@ -780,7 +780,7 @@ export default function MemberProfileClient({
                       <div key={idx} className="relative group">
                         {/* Timeline pip */}
                         <span
-                          className="absolute -left-7.75 top-1.5 w-2 h-2 rounded-full border-2 border-white dark:border-[#08080A] shadow-sm transition-transform group-hover:scale-125"
+                          className="absolute -left-7.75 top-1.5 w-2 h-2 rounded-full border-2 border-white dark:border-[#0B0A14] shadow-sm transition-transform group-hover:scale-125"
                           style={{ backgroundColor: memberColor }}
                           aria-hidden="true"
                         />
@@ -817,7 +817,7 @@ export default function MemberProfileClient({
 
               {/* SIGNAL Reveal Highlight Card */}
               {member.funFacts && member.funFacts[0] && (
-                <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-[#0D0D12] border border-zinc-200/80 dark:border-white/10 shadow-sm relative overflow-hidden">
+                <div className="p-5 rounded-2xl bg-[#F5F3FA] dark:bg-[#141224] border border-[#181624]/8 dark:border-white/10 shadow-sm relative overflow-hidden">
                   <div
                     className="absolute top-0 right-0 w-24 h-24 bg-linear-to-bl from-zinc-200/40 dark:from-white/5 to-transparent rounded-bl-full pointer-events-none"
                     aria-hidden="true"
@@ -844,7 +844,7 @@ export default function MemberProfileClient({
                   {member.funFacts.slice(1).map((fact, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-xl bg-white dark:bg-[#0D0D12] border border-zinc-200/80 dark:border-white/10 shadow-sm flex items-start gap-3.5 transition-colors hover:border-zinc-300 dark:hover:border-white/20"
+                      className="p-4 rounded-xl bg-white dark:bg-[#141224] border border-[#181624]/8 dark:border-white/10 shadow-sm flex items-start gap-3.5 transition-colors hover:border-[#635BFF]/30 dark:hover:border-[#A89BFF]/30"
                     >
                       <span className="text-xs font-mono font-bold text-zinc-400 dark:text-zinc-500 mt-0.5 shrink-0">
                         0{idx + 1}
@@ -878,7 +878,7 @@ export default function MemberProfileClient({
             <button
               type="button"
               onClick={() => setActivePhoto(getMemberImageUrl(member, isDark))}
-              className="spotlight-card relative block w-full text-left aspect-3/4 rounded-xl sm:rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-zinc-950 cursor-zoom-in group shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+              className="spotlight-card relative block w-full text-left aspect-3/4 rounded-xl sm:rounded-2xl overflow-hidden border border-[#181624]/10 dark:border-white/10 bg-[#F5F3FA] dark:bg-[#141224] cursor-zoom-in group shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
               aria-label={`Enlarge official concept photo of ${member.name}`}
             >
               <ThemeImage
@@ -906,7 +906,7 @@ export default function MemberProfileClient({
               <button
                 type="button"
                 onClick={() => setActivePhoto(`https://i.giphy.com/media/v1.${member.gif}`)}
-                className="spotlight-card relative block w-full text-left aspect-3/4 rounded-xl sm:rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-zinc-950 cursor-zoom-in group shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+                className="spotlight-card relative block w-full text-left aspect-3/4 rounded-xl sm:rounded-2xl overflow-hidden border border-[#181624]/10 dark:border-white/10 bg-[#F5F3FA] dark:bg-[#141224] cursor-zoom-in group shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
                 aria-label={`Enlarge signal moment animation for ${member.name}`}
               >
                 <img
@@ -919,7 +919,7 @@ export default function MemberProfileClient({
                 <span className="block absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/75 via-black/25 to-transparent pointer-events-none" />
                 <span className="block absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5">
                   <span className="text-[9px] sm:text-[10px] font-mono font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-black/75 backdrop-blur-sm border border-white/20 text-white inline-flex items-center gap-1 sm:gap-1.5 shadow-sm">
-                    <Play className="h-2.5 w-2.5 fill-current text-[#D4FF00]" aria-hidden="true" />
+                    <Play className="h-2.5 w-2.5 fill-current text-[#A89BFF]" aria-hidden="true" />
                     <span>SIGNAL</span>
                     <span className="hidden sm:inline">MOMENT</span>
                   </span>
@@ -933,7 +933,7 @@ export default function MemberProfileClient({
             {/* 3. Latest COSMO Objekt Showcase & Member Vault Link */}
             <Link
               href={`/objekts?member=${encodeURIComponent(member.name)}`}
-              className={`spotlight-card group relative block rounded-xl sm:rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#0D0D12] shadow-sm hover:border-zinc-400 dark:hover:border-white/30 transition-[border-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] ${
+              className={`spotlight-card group relative block rounded-xl sm:rounded-2xl overflow-hidden border border-[#181624]/10 dark:border-white/10 bg-white dark:bg-[#141224] shadow-sm hover:border-[#635BFF]/40 dark:hover:border-[#A89BFF]/40 transition-[border-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] ${
                 member.gif ? "col-span-2 lg:col-span-1 lg:aspect-3/4" : "aspect-3/4"
               }`}
             >
@@ -968,7 +968,7 @@ export default function MemberProfileClient({
                 {/* Center Showcase: Horizontal on Mobile/Tablet, Full Photocard Stage on Desktop */}
                 <div className="flex lg:flex-col items-center lg:justify-center gap-4 lg:gap-2.5 pl-1.5 flex-1 min-h-0">
                   {latestObjekt ? (
-                    <div className="relative shrink-0 w-24 sm:w-28 lg:w-auto lg:h-full lg:max-h-[290px] aspect-[1/1.55] rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-white/10 shadow-md transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:transform-none">
+                    <div className="relative shrink-0 w-24 sm:w-28 lg:w-auto lg:h-full lg:max-h-72.5 aspect-[1/1.55] rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-white/10 shadow-md transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:transform-none">
                       <ObjektImage
                         season={latestObjekt.season}
                         member={latestObjekt.member}
@@ -994,7 +994,7 @@ export default function MemberProfileClient({
                       )}
                     </div>
                   ) : isLoadingObjekt ? (
-                    <div className="shrink-0 w-24 sm:w-28 lg:w-auto lg:h-full lg:max-h-[290px] aspect-[1/1.55] rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200/80 dark:border-white/10 animate-pulse" />
+                    <div className="shrink-0 w-24 sm:w-28 lg:w-auto lg:h-full lg:max-h-72.5 aspect-[1/1.55] rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200/80 dark:border-white/10 animate-pulse" />
                   ) : null}
 
                   {/* Compact details beside Objekt on mobile/tablet (hidden on desktop where photocard fills the stage) */}
@@ -1034,7 +1034,7 @@ export default function MemberProfileClient({
 
       {/* ── 5. Dimensions Formations Section (Act 4) ── */}
       {memberDimensions.length > 0 && (
-        <section className="py-10 sm:py-14 md:py-20 border-b border-zinc-200/80 dark:border-white/10 bg-white dark:bg-[#08080A]">
+        <section className="py-10 sm:py-14 md:py-20 border-b border-[#181624]/8 dark:border-white/10 bg-white dark:bg-[#0B0A14]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-end justify-between gap-4 mb-5 sm:mb-8 md:mb-10">
               <div>
@@ -1048,7 +1048,7 @@ export default function MemberProfileClient({
 
               <Link
                 href="/sub-units"
-                className="nav-draw-link group/all text-xs font-mono uppercase tracking-[0.16em] font-bold text-zinc-950 dark:text-[#D4FF00] pb-0.5 inline-flex items-center gap-1.5 shrink-0 min-h-8 [@media(pointer:coarse)]:min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] rounded-sm"
+                className="nav-draw-link group/all text-xs font-sans font-semibold tracking-wide text-[#635BFF] dark:text-[#A89BFF] pb-0.5 inline-flex items-center gap-1.5 shrink-0 min-h-8 pointer-coarse:min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] rounded-sm"
               >
                 <span>All Dimensions</span>
                 <ArrowUpRight
@@ -1063,7 +1063,7 @@ export default function MemberProfileClient({
                 <li key={unit.slug}>
                   <Link
                     href={`/sub-units/${unit.slug}`}
-                    className="group block rounded-xl sm:rounded-2xl active:scale-[0.99] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+                    className="group block rounded-xl sm:rounded-2xl active:scale-[0.99] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
                   >
                     <article>
                       <div className="relative aspect-3/2 rounded-xl sm:rounded-2xl overflow-hidden bg-zinc-200/70 dark:bg-zinc-900">
@@ -1078,7 +1078,7 @@ export default function MemberProfileClient({
                       </div>
 
                       <div className="mt-2 sm:mt-3 pt-2 sm:pt-2.5 border-t border-zinc-200/80 dark:border-white/10 space-y-1 sm:space-y-1.5">
-                        <h3 className="flex items-start gap-1 sm:gap-1.5 font-display font-bold text-sm sm:text-base lg:text-lg tracking-tight leading-snug text-balance text-zinc-950 dark:text-white transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-zinc-600 dark:[@media(hover:hover)_and_(pointer:fine)]:group-hover:text-[#D4FF00]">
+                        <h3 className="flex items-start gap-1 sm:gap-1.5 font-display font-bold text-sm sm:text-base lg:text-lg tracking-tight leading-snug text-balance text-[#181624] dark:text-[#F6F5FA] transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-[#635BFF] dark:[@media(hover:hover)_and_(pointer:fine)]:group-hover:text-[#A89BFF]">
                           <span>{unit.name}</span>
                           {isLeader && (
                             <>
@@ -1122,7 +1122,7 @@ export default function MemberProfileClient({
               <button
                 type="button"
                 onClick={() => scrollMemberSlider("left")}
-                className="p-2.5 min-w-9 min-h-9 inline-flex items-center justify-center rounded-full bg-white dark:bg-[#0D0D12] border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-[color,border-color,transform] shadow-sm active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+                className="p-2.5 min-w-9 min-h-9 inline-flex items-center justify-center rounded-full bg-white dark:bg-[#141224] border border-[#181624]/10 dark:border-white/10 text-[#66627A] dark:text-[#A39EB8] hover:text-[#181624] dark:hover:text-[#F6F5FA] transition-[color,border-color,transform] shadow-sm active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
                 aria-label="Previous members"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -1130,7 +1130,7 @@ export default function MemberProfileClient({
               <button
                 type="button"
                 onClick={() => scrollMemberSlider("right")}
-                className="p-2.5 min-w-9 min-h-9 inline-flex items-center justify-center rounded-full bg-white dark:bg-[#0D0D12] border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-[color,border-color,transform] shadow-sm active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+                className="p-2.5 min-w-9 min-h-9 inline-flex items-center justify-center rounded-full bg-white dark:bg-[#141224] border border-[#181624]/10 dark:border-white/10 text-[#66627A] dark:text-[#A39EB8] hover:text-[#181624] dark:hover:text-[#F6F5FA] transition-[color,border-color,transform] shadow-sm active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
                 aria-label="Next members"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -1221,12 +1221,12 @@ export default function MemberProfileClient({
             ref={lightboxRef}
             closedby="any"
             aria-label={`${member.name} photo viewer`}
-            className="open:m-auto open:p-0 open:max-w-none open:max-h-none open:bg-transparent open:border-0 open:flex open:items-center open:justify-center open:overflow-visible open:overscroll-contain backdrop:bg-[#08080A]/95 backdrop:backdrop-blur-md backdrop:overflow-hidden backdrop:overscroll-contain focus:outline-none"
+            className="open:m-auto open:p-0 open:max-w-none open:max-h-none open:bg-transparent open:border-0 open:flex open:items-center open:justify-center open:overflow-visible open:overscroll-contain backdrop:bg-[#0B0A14]/95 backdrop:backdrop-blur-md backdrop:overflow-hidden backdrop:overscroll-contain focus:outline-none"
           >
             <button
               type="button"
               onClick={closeLightbox}
-              className="fixed top-6 right-6 p-3 rounded-full bg-zinc-900 border border-zinc-700 text-white hover:bg-zinc-800 transition-colors z-10 focus-visible:ring-2 focus-visible:ring-[#D4FF00]"
+              className="fixed top-6 right-6 p-3 rounded-full bg-[#141224] border border-white/15 text-white hover:bg-[#1F1C36] transition-colors z-10 focus-visible:ring-2 focus-visible:ring-[#A89BFF]"
               aria-label="Close image lightbox"
             >
               <X className="h-5 w-5" />

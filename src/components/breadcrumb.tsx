@@ -22,7 +22,7 @@ export default function Breadcrumb({ items, action, className = "" }: Breadcrumb
   return (
     <nav
       aria-label="Breadcrumb"
-      className={`flex items-center justify-between flex-wrap gap-2.5 sm:gap-3 pb-3.5 sm:pb-4 mb-6 sm:mb-8 md:mb-10 border-b border-zinc-200 dark:border-white/10 text-xs font-mono ${className}`}
+      className={`flex items-center justify-between flex-wrap gap-2.5 sm:gap-3 pb-3.5 sm:pb-4 mb-6 sm:mb-8 md:mb-10 border-b border-[#181624]/8 dark:border-white/10 text-xs font-mono ${className}`}
     >
       <ol className="flex items-center gap-1.5 sm:gap-2 flex-wrap min-w-0">
         {allItems.map((item, index) => {
@@ -32,20 +32,20 @@ export default function Breadcrumb({ items, action, className = "" }: Breadcrumb
               {index > 0 && (
                 <ChevronRight
                   aria-hidden="true"
-                  className="h-3 w-3 text-zinc-400 dark:text-zinc-600 shrink-0"
+                  className="h-3 w-3 text-[#66627A] dark:text-[#A39EB8] shrink-0"
                 />
               )}
               {isLast || !item.href ? (
                 <span
                   aria-current={isLast ? "page" : undefined}
-                  className="font-semibold text-zinc-900 dark:text-white"
+                  className="font-semibold text-[#181624] dark:text-[#F6F5FA]"
                 >
                   {item.label}
                 </span>
               ) : (
                 <Link
                   href={item.href}
-                  className="text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:underline focus-visible:underline underline-offset-4 transition-colors shrink-0"
+                  className="text-[#66627A] dark:text-[#A39EB8] hover:text-[#635BFF] dark:hover:text-[#A89BFF] hover:underline focus-visible:underline underline-offset-4 transition-colors shrink-0"
                 >
                   {item.label}
                 </Link>

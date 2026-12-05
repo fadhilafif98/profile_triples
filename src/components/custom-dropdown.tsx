@@ -59,8 +59,8 @@ export default function CustomDropdown<T extends string = string>({
         style={{ anchorName } as CSSProperties}
         className={`w-full flex items-center justify-between gap-2 px-3 sm:px-3.5 py-2.5 rounded-2xl border transition-[background-color,border-color,color,box-shadow] text-xs font-mono select-none ${
           isOpen
-            ? "bg-white dark:bg-[#151518] border-zinc-950 dark:border-[#D4FF00] shadow-sm text-zinc-900 dark:text-white"
-            : "bg-white dark:bg-[#0D0D12] border-zinc-200 dark:border-zinc-800/90 text-zinc-700 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-700 shadow-sm"
+            ? "bg-white dark:bg-[#141224] border-[#635BFF] dark:border-[#A89BFF] shadow-sm text-[#181624] dark:text-[#F6F5FA]"
+            : "bg-white dark:bg-[#141224] border-[#181624]/10 dark:border-white/10 text-[#66627A] dark:text-[#A39EB8] hover:border-[#635BFF]/40 dark:hover:border-[#A89BFF]/40 shadow-sm"
         }`}
       >
         <div className="flex items-center gap-1.5 min-w-0">
@@ -92,7 +92,7 @@ export default function CustomDropdown<T extends string = string>({
         data-lenis-prevent
         onKeyDown={handleMenuKeyDown}
         style={{ positionAnchor: anchorName, ...fallbackStyle } as CSSProperties}
-        className="dropdown-popover dropdown-scroll-hints min-w-50 max-w-[calc(100vw-2rem)] max-h-80 overflow-y-auto overscroll-contain bg-white dark:bg-[#0D0D12] border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-1.5 backdrop-blur-xl text-left"
+        className="dropdown-popover dropdown-scroll-hints min-w-50 max-w-[calc(100vw-2rem)] max-h-80 overflow-y-auto overscroll-contain bg-white dark:bg-[#141224] border border-[#181624]/10 dark:border-white/10 rounded-2xl shadow-2xl p-1.5 backdrop-blur-xl text-left"
       >
         <div className="space-y-0.5">
           {options.map((option) => {
@@ -126,7 +126,7 @@ export default function CustomDropdown<T extends string = string>({
 
                 {/* Active Accent Dot (Carbon/Voltage Dual Theme) */}
                 {isSelected && (
-                  <span className="h-2 w-2 rounded-full bg-zinc-950 dark:bg-[#D4FF00] shrink-0 shadow-xs" />
+                  <span className="h-2 w-2 rounded-full bg-[#635BFF] dark:bg-[#A89BFF] shrink-0 shadow-xs" />
                 )}
               </button>
             );

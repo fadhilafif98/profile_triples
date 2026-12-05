@@ -2,12 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { motion } from "motion/react";
 import ThemeImage from "@/components/theme-image";
 import {
   ArrowUpRight,
   Cake,
 } from "lucide-react";
 import { OFFICIAL_MEMBER_COLORS, getMemberImageUrl } from "@/lib/members";
+import { useSafeReducedMotion } from "@/lib/a11y";
 import { useIsDarkMode } from "@/lib/theme";
 import type { Member } from "@/types/member";
 
@@ -119,6 +121,7 @@ function computeBirthdayMeta(
 
 export default function BirthdayCountdown({ members }: BirthdayCountdownProps) {
   const isDark = useIsDarkMode();
+  const reduceMotion = useSafeReducedMotion();
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -399,45 +402,32 @@ export default function BirthdayCountdown({ members }: BirthdayCountdownProps) {
       id="upcoming-birthdays"
       aria-labelledby="birthday-heading"
       onKeyDown={handleKeyDown}
-      className="scroll-mt-16 relative py-16 sm:py-20 lg:py-16 px-4 sm:px-6 lg:px-8 lg:min-h-[calc(100dvh-4rem)] flex items-center border-t border-zinc-200 dark:border-white/10 overflow-x-clip"
+      className="scroll-mt-16 relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F5F3FA]/55 dark:bg-[#110F1E]/60 overflow-x-clip"
     >
-      <div className="max-w-7xl w-full mx-auto space-y-10 lg:space-y-12">
-        {/* Header Row: Streamlined Title & Roster Directory Link */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <h2
-              id="birthday-heading"
-              className="text-3xl sm:text-4xl lg:text-5xl font-display font-black tracking-tight text-zinc-950 dark:text-white leading-[1.05]"
-            >
-              Upcoming{" "}
-              <span className="font-accent text-4xl sm:text-5xl lg:text-6xl font-normal text-zinc-950 dark:text-[#D4FF00] inline-block px-1">
-                Birthdays
-              </span>
-            </h2>
-            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-xl">
-              Celebrating this month&apos;s birthdays and upcoming milestones
-              within the next 30 days.
-            </p>
-          </div>
-
-          <Link
-            href="/members"
-            className="nav-draw-link inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.16em] text-zinc-950 dark:text-zinc-200 pb-0.5 self-start sm:self-auto shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-[#D4FF00]"
+      <div className="max-w-7xl w-full mx-auto space-y-8 lg:space-y-10">
+        {/* Header Row: Pure Display Heading */}
+        <div className="space-y-2">
+          <h2
+            id="birthday-heading"
+            className="text-3xl sm:text-4xl lg:text-5xl font-display font-black tracking-tight text-zinc-950 dark:text-white leading-[1.05]"
           >
-            All 24 Members
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
+            Upcoming Birthdays
+          </h2>
+          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-xl">
+            Celebrating this month&apos;s birthdays and upcoming milestones
+            within the next 30 days.
+          </p>
         </div>
 
         {/* Main 12-Column Editorial Spread */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
-          {/* Left Column (5 Cols): Crisp Physical First Class Objekt Portrait */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="w-full max-w-65 sm:max-w-75 lg:max-w-[320px] aspect-2/3 group">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
+          {/* Left Column (4 Cols): Crisp Physical First Class Objekt Portrait */}
+          <div className="lg:col-span-4 flex justify-center">
+            <div className="w-full max-w-[210px] sm:max-w-[240px] aspect-2/3 group">
               <Link
                 href={`/members/${activeMember.slug}`}
                 aria-label={`View ${sCode} ${activeMember.name} profile`}
-                className="relative block w-full h-full rounded-2xl overflow-hidden shadow-[0_24px_48px_-14px_rgba(9,9,11,0.18)] dark:shadow-[0_28px_56px_-16px_rgba(0,0,0,0.85)] bg-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-[#D4FF00]"
+                className="relative block w-full h-full rounded-2xl overflow-hidden shadow-[0_24px_48px_-14px_rgba(9,9,11,0.18)] dark:shadow-[0_28px_56px_-16px_rgba(0,0,0,0.85)] bg-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF]"
               >
                 <ThemeImage
                   src={getMemberImageUrl(activeMember, isDark)}
@@ -474,8 +464,18 @@ export default function BirthdayCountdown({ members }: BirthdayCountdownProps) {
             </div>
           </div>
 
-          {/* Right Column (7 Cols): Member Dossier, Architectural Countdown & Integrated Pipeline Queue */}
-          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-5 lg:gap-6 min-w-0">
+          {/* Right Column (8 Cols): Member Dossier, Architectural Countdown & Integrated Pipeline Queue */}
+          <div className="lg:col-span-8 flex flex-col items-center lg:items-start text-center lg:text-left gap-5 lg:gap-6 min-w-0">
+            <motion.div
+              key={activeMember.id}
+              initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.2,
+                ease: [0.23, 1, 0.32, 1],
+              }}
+              className="w-full flex flex-col items-center lg:items-start gap-5 lg:gap-6"
+            >
             <div className="space-y-2.5 w-full">
               <h3 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black tracking-tight text-zinc-950 dark:text-white leading-[1.02] flex flex-wrap items-baseline justify-center lg:justify-start gap-x-3 gap-y-1">
                 <span>{activeMember.name}</span>
@@ -521,7 +521,7 @@ export default function BirthdayCountdown({ members }: BirthdayCountdownProps) {
                 <div className="space-y-1.5">
                   <p className="inline-flex items-center justify-center lg:justify-start gap-2 font-display text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white tracking-tight">
                     <Cake
-                      className="w-5 h-5 text-zinc-950 dark:text-[#D4FF00] shrink-0"
+                      className="w-5 h-5 text-[#635BFF] dark:text-[#A89BFF] shrink-0"
                       aria-hidden="true"
                     />
                     <span>
@@ -572,7 +572,7 @@ export default function BirthdayCountdown({ members }: BirthdayCountdownProps) {
                           suppressHydrationWarning
                           className={`text-3xl sm:text-5xl lg:text-[3.5rem] font-black tracking-tight leading-none ${
                             unit.highlight
-                              ? "text-zinc-950 dark:text-[#D4FF00]"
+                              ? "text-[#635BFF] dark:text-[#A89BFF]"
                               : "text-zinc-950 dark:text-white"
                           }`}
                         >
@@ -600,6 +600,7 @@ export default function BirthdayCountdown({ members }: BirthdayCountdownProps) {
                 <ArrowUpRight className="btn-arrow w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </div>
+            </motion.div>
 
             {/* Integrated Curated Pipeline Queue (Colocated with Right Column) */}
             <div className="w-full pt-6 border-t border-zinc-200 dark:border-white/10 space-y-3 text-left">
@@ -618,7 +619,7 @@ export default function BirthdayCountdown({ members }: BirthdayCountdownProps) {
                       setSelectedMemberId(todayMembers[0].id);
                       setViewCelebration(true);
                     }}
-                    className="shrink-0 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#0D0D12] text-zinc-950 dark:text-[#D4FF00] hover:border-zinc-950 dark:hover:border-[#D4FF00] transition-[border-color,color] duration-200 text-[11px] font-mono inline-flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-[#D4FF00] motion-reduce:transition-none"
+                    className="shrink-0 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#141224] text-[#635BFF] dark:text-[#A89BFF] hover:border-[#635BFF] dark:hover:border-[#A89BFF] transition-[border-color,color] duration-200 text-[11px] font-mono inline-flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF] motion-reduce:transition-none"
                   >
                     <Cake className="w-3 h-3" aria-hidden="true" />
                     <span>Today&apos;s Birthday</span>
@@ -640,7 +641,7 @@ export default function BirthdayCountdown({ members }: BirthdayCountdownProps) {
               >
                 {pipelineQueue.map((m, idx) => {
                   const isSelected = m.id === activeMember.id;
-                  const mColor = OFFICIAL_MEMBER_COLORS[m.id] || "#D4FF00";
+                  const mColor = OFFICIAL_MEMBER_COLORS[m.id] || "#A89BFF";
                   const mRing = getVisibleSwatch(mColor);
                   const isPassed =
                     m.isThisMonth && m.hasPassedThisYear && !m.isToday;
@@ -665,10 +666,10 @@ export default function BirthdayCountdown({ members }: BirthdayCountdownProps) {
                         setSelectedMemberId(m.id);
                         setViewCelebration(false);
                       }}
-                      className={`snap-start shrink-0 min-h-11 inline-flex items-center gap-2 sm:gap-2.5 pl-1.5 pr-3 sm:pr-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-mono transition-[background-color,color,border-color] duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-[#D4FF00] motion-reduce:transition-none ${
+                      className={`snap-start shrink-0 min-h-11 inline-flex items-center gap-2 sm:gap-2.5 pl-1.5 pr-3 sm:pr-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-mono transition-[background-color,color,border-color] duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF] motion-reduce:transition-none ${
                         isSelected
                           ? "border border-zinc-950 bg-zinc-950 text-white dark:border-white dark:bg-white dark:text-zinc-950"
-                          : "border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#0D0D12] text-zinc-600 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-white/30 hover:text-zinc-950 dark:hover:text-white"
+                          : "border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#141224] text-zinc-600 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-white/30 hover:text-zinc-950 dark:hover:text-white"
                       }`}
                     >
                       <span
@@ -701,9 +702,9 @@ export default function BirthdayCountdown({ members }: BirthdayCountdownProps) {
                         suppressHydrationWarning
                         className={`text-[10px] tabular-nums font-semibold ${
                           isSelected
-                            ? "text-[#D4FF00] dark:text-zinc-950"
+                            ? "text-[#A89BFF] dark:text-[#181624]"
                             : m.isToday || (m.daysUntil <= 30 && !isPassed)
-                              ? "text-zinc-950 dark:text-[#D4FF00]"
+                              ? "text-[#635BFF] dark:text-[#A89BFF]"
                               : "text-zinc-500 dark:text-zinc-400"
                         }`}
                       >

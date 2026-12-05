@@ -5,12 +5,15 @@ import Image from "next/image";
 import { getObjektImageUrl } from "@/lib/objekts";
 import { ObjektSide } from "@/types/objekt";
 import TriplesLogo from "./triples-logo";
+import ObjektBackCard from "./objekt-back-card";
 
 interface ObjektImageProps {
   season: string;
   member: string;
   slug: string;
   side?: ObjektSide;
+  objektClass?: string;
+  accentColor?: string;
   alt?: string;
   className?: string;
   fallbackSrc?: string;
@@ -42,6 +45,8 @@ export default function ObjektImage({
   member,
   slug,
   side = "front",
+  objektClass,
+  accentColor,
   alt,
   className = "",
   fallbackSrc,
@@ -109,7 +114,7 @@ export default function ObjektImage({
     <div className={`relative overflow-hidden ${className}`}>
       {/* Loading Skeleton with official tripleS logo */}
       {isLoading && !allFailed && (
-        <div className="absolute inset-0 bg-zinc-100 dark:bg-[#0D0D12] z-10 flex items-center justify-center p-3 select-none">
+        <div className="absolute inset-0 bg-[#F5F3FA] dark:bg-[#141224] z-10 flex items-center justify-center p-3 select-none">
           <div className="text-zinc-300 dark:text-zinc-800 animate-pulse">
             <TriplesLogo
               width={40}
@@ -122,27 +127,37 @@ export default function ObjektImage({
         </div>
       )}
 
-      {/* Fallback Graphic: pure clean official static tripleS logo */}
+      {/* Fallback Graphic: authentic MODHAUS reverse for back side, or static tripleS logo for front */}
       {allFailed || !currentSrc ? (
-        <div className="w-full h-full flex items-center justify-center p-6 bg-[#08080A] select-none border border-zinc-200/50 dark:border-white/5 relative overflow-hidden">
-          {/* Subtle radial glow */}
-          <div className="absolute inset-0 bg-radial from-white/5 to-transparent pointer-events-none" />
+        side === "back" ? (
+          <ObjektBackCard
+            member={member}
+            objektClass={objektClass}
+            season={season}
+            backgroundColor={accentColor}
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center p-6 bg-[#0B0A14] select-none border border-zinc-200/50 dark:border-white/5 relative overflow-hidden">
+            {/* Subtle radial glow */}
+            <div className="absolute inset-0 bg-radial from-white/5 to-transparent pointer-events-none" />
 
-          {/* Official Static tripleS Logo */}
-          <div className="text-zinc-300 dark:text-zinc-200 drop-shadow-[0_0_16px_rgba(255,255,255,0.25)]">
-            <TriplesLogo
-              width={64}
-              height={64}
-              strokeColor="currentColor"
-              strokeWidth={160}
-            />
+            {/* Official Static tripleS Logo */}
+            <div className="text-zinc-300 dark:text-zinc-200 drop-shadow-[0_0_16px_rgba(255,255,255,0.25)]">
+              <TriplesLogo
+                width={64}
+                height={64}
+                strokeColor="currentColor"
+                strokeWidth={160}
+              />
+            </div>
           </div>
-        </div>
+        )
       ) : fill ? (
         <Image
           src={currentSrc}
           alt={imageAlt}
           fill
+          unoptimized
           preload={priority}
           sizes={sizes || "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"}
           referrerPolicy="no-referrer"
@@ -162,6 +177,7 @@ export default function ObjektImage({
           alt={imageAlt}
           width={width || 360}
           height={height || 560}
+          unoptimized
           preload={priority}
           referrerPolicy="no-referrer"
           className={`transition-opacity duration-200 ${

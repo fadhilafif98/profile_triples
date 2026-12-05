@@ -52,8 +52,8 @@ export default function SeasonDropdown({
         style={{ anchorName } as CSSProperties}
         className={`w-full flex items-center justify-between gap-2 px-3 sm:px-3.5 py-2.5 rounded-2xl border transition-[background-color,border-color,color,box-shadow] text-xs font-mono select-none ${
           isOpen
-            ? "bg-white dark:bg-[#151518] border-zinc-950 dark:border-[#D4FF00] shadow-sm text-zinc-900 dark:text-white"
-            : "bg-white dark:bg-[#0D0D12] border-zinc-200 dark:border-zinc-800/90 text-zinc-700 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-700 shadow-sm"
+            ? "bg-white dark:bg-[#141224] border-[#635BFF] dark:border-[#A89BFF] shadow-sm text-[#181624] dark:text-[#F6F5FA]"
+            : "bg-white dark:bg-[#141224] border-[#181624]/10 dark:border-white/10 text-[#66627A] dark:text-[#A39EB8] hover:border-[#635BFF]/40 dark:hover:border-[#A89BFF]/40 shadow-sm"
         }`}
       >
         <div className="flex items-center gap-1.5 min-w-0">
@@ -65,7 +65,7 @@ export default function SeasonDropdown({
             {selectedSeason === "All" ? "All Seasons" : selectedSeason}
           </span>
           {isFiltered && (
-            <span className="px-1.5 py-0.5 rounded-full bg-zinc-950 text-white dark:bg-[#D4FF00] dark:text-black text-[0.625rem] font-bold font-mono shadow-xs">
+            <span className="px-1.5 py-0.5 rounded-full bg-[#635BFF] text-white dark:bg-[#A89BFF] dark:text-[#0B0A14] text-[0.625rem] font-bold font-mono shadow-xs">
               1
             </span>
           )}
@@ -90,7 +90,7 @@ export default function SeasonDropdown({
         data-lenis-prevent
         onKeyDown={handleMenuKeyDown}
         style={{ positionAnchor: anchorName, ...fallbackStyle } as CSSProperties}
-        className="dropdown-popover dropdown-scroll-hints min-w-50 max-w-[calc(100vw-2rem)] max-h-85 overflow-y-auto overscroll-contain bg-white dark:bg-[#0D0D12] border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-2.5 backdrop-blur-xl text-left"
+        className="dropdown-popover dropdown-scroll-hints min-w-50 max-w-[calc(100vw-2rem)] max-h-85 overflow-y-auto overscroll-contain bg-white dark:bg-[#141224] border border-[#181624]/10 dark:border-white/10 rounded-2xl shadow-2xl p-2.5 backdrop-blur-xl text-left"
       >
         {/* TRIPLES Brand Header */}
         <div className="flex items-center gap-2 px-2 py-2 mb-1 border-b border-zinc-100 dark:border-zinc-800/80">
@@ -129,7 +129,7 @@ export default function SeasonDropdown({
               >
                 {/* Circular Radio Icon */}
                 {isSelected ? (
-                  <div className="w-5 h-5 rounded-full bg-zinc-950 text-white dark:bg-[#D4FF00] dark:text-black flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-5 h-5 rounded-full bg-[#635BFF] text-white dark:bg-[#A89BFF] dark:text-[#0B0A14] flex items-center justify-center shrink-0 shadow-xs">
                     <Check className="w-3.5 h-3.5 stroke-3" />
                   </div>
                 ) : (
