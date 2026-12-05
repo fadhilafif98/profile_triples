@@ -4,6 +4,9 @@ import { getLatestObjektForMember } from "@/lib/objekts"
 import MemberProfileClient from "./MemberProfileClient"
 import type { Metadata } from "next"
 
+export const dynamic = "force-static"
+export const revalidate = 86400
+
 interface PageProps {
   params: Promise<{ slug: string }>
 }

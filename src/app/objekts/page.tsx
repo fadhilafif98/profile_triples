@@ -3,6 +3,9 @@ import { Suspense } from "react";
 import { getInitialObjektsSnapshot } from "@/lib/objekts";
 import ObjektsClient from "./ObjektsClient";
 
+export const dynamic = "force-static";
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   title: "tripleS Digital Objekts Vault | Atom01 - Cream02 COSMO Cards",
   description:

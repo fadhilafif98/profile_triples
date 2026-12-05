@@ -17,7 +17,7 @@ import {
   ListMusic,
   Heart,
 } from "lucide-react"
-import { FaSpotify } from "react-icons/fa"
+import { FaSpotify } from "@/components/brand-icons"
 import Breadcrumb from "@/components/breadcrumb"
 import WavWordmark from "@/components/wav-wordmark"
 import AlbumRail from "@/components/album-rail"

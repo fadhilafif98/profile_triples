@@ -1,4 +1,4 @@
-import { FaDiscord, FaInstagram, FaSpotify, FaTiktok, FaTwitter, FaYoutube } from "react-icons/fa"
+import { FaDiscord, FaInstagram, FaSpotify, FaTiktok, FaTwitter, FaYoutube } from "@/components/brand-icons"
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()

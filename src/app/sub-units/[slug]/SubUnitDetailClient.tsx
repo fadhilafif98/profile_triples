@@ -13,7 +13,7 @@ import {
   Disc3,
   ExternalLink,
 } from "lucide-react"
-import { FaSpotify } from "react-icons/fa"
+import { FaSpotify } from "@/components/brand-icons"
 import { getSubUnitBySlug, getAllSubUnits, getAlbumsForSubUnit } from "@/lib/sub-units"
 import { getMemberById, getMemberColor, getContrastingInk } from "@/lib/members"
 import { getSubUnitMemberImageUrl } from "@/lib/sub-unit-member-images"
