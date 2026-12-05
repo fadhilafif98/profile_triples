@@ -3,14 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
-    optimizePackageImports: ["react-icons", "lucide-react", "motion", "gsap"],
-    staleTimes: {
-      dynamic: 30,
-      static: 180,
-    },
+    optimizePackageImports: ["lucide-react", "motion", "gsap"],
   },
   images: {
-    formats: ['image/avif', 'image/webp'],
+    formats: ['image/webp'],
     qualities: [75, 90],
     minimumCacheTTL: process.env.NODE_ENV === "development" ? 0 : 2592000, // 0 in dev, 30 days on production edge
     localPatterns: [
@@ -59,6 +55,21 @@ const nextConfig: NextConfig = {
         hostname: 'huggingface.co',
       },
     ],
+  },
+  async headers() {
+    const mediaCache = [
+      {
+        key: "Cache-Control",
+        value: "public, max-age=604800, stale-while-revalidate=2592000",
+      },
+    ];
+    return [
+      { source: "/home/:path*", headers: mediaCache },
+      { source: "/members/:path*", headers: mediaCache },
+      { source: "/album/:path*", headers: mediaCache },
+      { source: "/sub-units/:path*", headers: mediaCache },
+      { source: "/icons/:path*", headers: mediaCache },
+    ];
   },
 };
 

@@ -12,8 +12,7 @@ import {
   Layers,
   Boxes,
 } from "lucide-react"
-import { FaSpotify, FaYoutube, FaInstagram } from "react-icons/fa"
-import { FaXTwitter } from "react-icons/fa6"
+import { FaSpotify, FaYoutube, FaInstagram, FaXTwitter } from "@/components/brand-icons"
 import Breadcrumb from "@/components/breadcrumb"
 import WavWordmark from "@/components/wav-wordmark"
 import { getAllMembers, getMemberColor } from "@/lib/members"

@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import TriplesLogo from "@/components/triples-logo";
 import Breadcrumb from "@/components/breadcrumb";
-import { FaApple, FaCode, FaDiscord, FaGithub, FaGooglePlay, FaInstagram, FaLinkedin, FaSpotify, FaTiktok, FaYoutube } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import { FaApple, FaDiscord, FaGithub, FaGooglePlay, FaInstagram, FaLinkedin, FaSpotify, FaTiktok, FaYoutube, FaXTwitter } from "@/components/brand-icons";
+import { Code } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Credits & Links | tripleS Fan Directory",
@@ -154,7 +154,7 @@ export default function ThankYouPage() {
         {/* Website Credits */}
         <div className="bg-[#F5F3FA] dark:bg-[#141224]/70 rounded-2xl sm:rounded-3xl border border-[#181624]/10 dark:border-white/10 p-5 sm:p-8 md:p-12 shadow-sm">
           <div className="flex items-center gap-3 mb-8">
-            <FaCode className="h-5 w-5 text-[#66627A] dark:text-[#A39EB8]" aria-hidden="true" />
+            <Code className="h-5 w-5 text-[#66627A] dark:text-[#A39EB8]" aria-hidden="true" />
             <h2 className="text-2xl sm:text-3xl font-display font-black text-[#181624] dark:text-[#F6F5FA] tracking-tight">Fan Project &amp; Data Sources</h2>
           </div>
 

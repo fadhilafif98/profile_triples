@@ -379,23 +379,32 @@ export async function fetchLatestObjektForMember(memberName: string): Promise<Ob
   return map[key] ?? null;
 }
 
+let clientAllObjektsPromise: Promise<Objekt[]> | null = null;
+
 /**
- * Fetches the entire collection of Objekts from the Hugging Face dataset repository.
+ * Fetches the entire collection of Objekts from the Hugging Face dataset repository,
+ * relying on browser HTTP cache and single-session promise deduplication.
  */
 export async function fetchAllObjekts(): Promise<Objekt[]> {
-  try {
-    const res = await fetch(ALL_OBJEKTS_JSON_URL, {
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      throw new Error(`Failed to fetch Objekts: ${res.status} ${res.statusText}`);
-    }
-    const data: Objekt[] = await res.json();
-    return data;
-  } catch (error) {
-    console.error("Error fetching all_objekts.json:", error);
-    return [];
+  if (!clientAllObjektsPromise) {
+    clientAllObjektsPromise = fetch(ALL_OBJEKTS_JSON_URL, {
+      cache: "default",
+    })
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error(`Failed to fetch Objekts: ${res.status} ${res.statusText}`);
+        }
+        const data: Objekt[] = await res.json();
+        return data;
+      })
+      .catch((error) => {
+        console.error("Error fetching all_objekts.json:", error);
+        clientAllObjektsPromise = null;
+        return [];
+      });
   }
+
+  return clientAllObjektsPromise;
 }
 
 export const DEFAULT_SEASONS = [
