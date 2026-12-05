@@ -54,7 +54,7 @@ export default function BackToTop() {
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="group flex items-center justify-center w-11 h-11 rounded-full bg-white/90 dark:bg-[#0D0D12]/90 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800/90 shadow-[0_8px_24px_rgba(0,0,0,0.15)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.5)] hover:border-zinc-400 dark:hover:border-zinc-700 transition-[border-color,color,transform] hover:scale-110 active:scale-95 text-zinc-700 dark:text-zinc-200 hover:text-black dark:hover:text-white select-none cursor-pointer"
+              className="group flex items-center justify-center w-11 h-11 rounded-full bg-[#FCFCFE]/90 dark:bg-[#141224]/90 backdrop-blur-xl border border-[#181624]/10 dark:border-white/10 shadow-[0_8px_24px_rgba(24,22,36,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.5)] hover:border-[#635BFF]/40 dark:hover:border-[#A89BFF]/40 transition-[border-color,color,transform] hover:scale-110 active:scale-95 text-[#66627A] dark:text-[#A39EB8] hover:text-[#635BFF] dark:hover:text-[#A89BFF] select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] dark:focus-visible:ring-[#A89BFF]"
             >
               <ArrowUp className="w-4 h-4 transition-transform duration-200 group-hover:-translate-y-0.5 stroke-[2.5]" />
             </button>

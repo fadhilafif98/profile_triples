@@ -233,9 +233,9 @@ export default function DimensionsCardStack({
     <section
       id="featured-dimensions"
       aria-labelledby="featured-dimensions-heading"
-      className="relative border-t border-zinc-200 dark:border-white/10 bg-[#fafafa] dark:bg-[#08080A] overflow-x-clip"
+      className="relative bg-[#F5F3FA]/70 dark:bg-[#110F1E]/75 overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 space-y-8 sm:space-y-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 space-y-8 sm:space-y-10">
         {/* Top Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <h2
@@ -243,14 +243,14 @@ export default function DimensionsCardStack({
             className="text-3xl sm:text-4xl lg:text-5xl font-display font-black tracking-tight text-zinc-950 dark:text-white leading-[1.05]"
           >
             Featured{" "}
-            <span className="font-accent text-4xl sm:text-5xl lg:text-6xl font-normal text-zinc-950 dark:text-[#D4FF00] inline-block px-1">
+            <span className="font-accent text-4xl sm:text-5xl lg:text-6xl font-normal text-[#635BFF] dark:text-[#A89BFF] inline-block px-1">
               Dimensions
             </span>
           </h2>
 
           <Link
             href="/sub-units"
-            className="nav-draw-link inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.16em] text-zinc-950 dark:text-zinc-200 pb-0.5 self-start md:self-auto shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+            className="nav-draw-link inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.16em] text-zinc-950 dark:text-zinc-200 pb-0.5 self-start md:self-auto shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
           >
             All {subUnits.length} Dimensions
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -285,7 +285,7 @@ export default function DimensionsCardStack({
               <Link
                 href={`/sub-units/${activeUnit.slug}`}
                 aria-label={`Open ${activeUnit.name} Dimension page`}
-                className="group relative block w-full aspect-3/2 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+                className="group relative block w-full aspect-3/2 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
               >
                 <span className="relative block w-full h-full rounded-2xl overflow-hidden bg-zinc-900">
                   <AnimatePresence mode="popLayout" initial={false}>
@@ -343,13 +343,24 @@ export default function DimensionsCardStack({
               />
             </h3>
 
+            <div className="space-y-2">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#635BFF] dark:text-[#A89BFF] font-semibold">
+                {activeUnit.category}
+              </p>
+              {activeUnit.description ? (
+                <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-md leading-relaxed line-clamp-2">
+                  {activeUnit.description}
+                </p>
+              ) : null}
+            </div>
+
             {/* Visual Member Portrait Stack */}
             <div className="flex items-center gap-3">
               <div aria-hidden="true" className="flex items-center -space-x-2">
                 {lineupAvatars.slice(0, 8).map((entry) => {
                   const rawHex = entry.sNumber
-                    ? OFFICIAL_MEMBER_COLORS[entry.sNumber] ?? "#D4FF00"
-                    : "#D4FF00"
+                    ? OFFICIAL_MEMBER_COLORS[entry.sNumber] ?? isDark ? "#A89BFF" : "#635BFF"
+                    : isDark ? "#A89BFF" : "#635BFF"
                   const ringColor = getReadableMemberColor(rawHex, isDark)
                   const imgSrc = entry.member
                     ? getMemberImageUrl(entry.member, isDark)
@@ -384,7 +395,7 @@ export default function DimensionsCardStack({
                   )
                 })}
                 {lineupAvatars.length > 8 && (
-                  <span className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-[#fafafa] dark:border-[#08080A] bg-zinc-900 dark:bg-zinc-800 font-mono text-[10px] font-bold text-white tabular-nums">
+                  <span className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-[#FCFCFE] dark:border-[#0B0A14] bg-zinc-900 dark:bg-zinc-800 font-mono text-[10px] font-bold text-white tabular-nums">
                     +{lineupAvatars.length - 8}
                   </span>
                 )}
@@ -443,11 +454,11 @@ export default function DimensionsCardStack({
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => selectIndex(idx)}
                   style={{ touchAction: "manipulation" }}
-                  className={`relative snap-start shrink-0 inline-flex items-baseline gap-2 px-3 py-2.5 text-left transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] ${
+                  className={`relative snap-start shrink-0 inline-flex items-baseline gap-2 px-3 py-2.5 text-left transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] ${
                     isSelected
                       ? `text-zinc-950 dark:text-white ${
                           reduceMotion
-                            ? "after:absolute after:inset-x-3 after:bottom-0 after:border-b-2 after:border-zinc-950 dark:after:border-[#D4FF00]"
+                            ? "after:absolute after:inset-x-3 after:bottom-0 after:border-b-2 after:border-[#635BFF] dark:after:border-[#A89BFF]"
                             : ""
                         }`
                       : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
@@ -456,7 +467,7 @@ export default function DimensionsCardStack({
                   <span
                     className={`font-mono text-[11px] tabular-nums ${
                       isSelected
-                        ? "text-zinc-950 dark:text-[#D4FF00]"
+                        ? "text-[#635BFF] dark:text-[#A89BFF]"
                         : "opacity-65"
                     }`}
                   >
@@ -471,7 +482,7 @@ export default function DimensionsCardStack({
                       aria-hidden="true"
                       layoutId={`dimension-chapter-line-${baseId}`}
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="pointer-events-none absolute inset-x-3 bottom-0 border-b-2 border-zinc-950 dark:border-[#D4FF00]"
+                      className="pointer-events-none absolute inset-x-3 bottom-0 border-b-2 border-[#635BFF] dark:border-[#A89BFF]"
                     />
                   )}
                 </button>
@@ -485,7 +496,7 @@ export default function DimensionsCardStack({
               aria-label="Previous dimension"
               onClick={() => selectIndex(safeIndex - 1)}
               style={{ touchAction: "manipulation" }}
-              className="inline-flex items-center justify-center min-w-10 min-h-10 rounded-full border border-zinc-300 dark:border-white/15 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-white/5 hover:border-zinc-950 dark:hover:border-[#D4FF00] active:scale-95 motion-reduce:active:scale-100 transition-[background-color,border-color,transform] duration-150 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+              className="inline-flex items-center justify-center min-w-10 min-h-10 rounded-full border border-zinc-300 dark:border-white/15 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-white/5 hover:border-[#635BFF] dark:hover:border-[#A89BFF] active:scale-95 motion-reduce:active:scale-100 transition-[background-color,border-color,transform] duration-150 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -494,7 +505,7 @@ export default function DimensionsCardStack({
               aria-label="Next dimension"
               onClick={() => selectIndex(safeIndex + 1)}
               style={{ touchAction: "manipulation" }}
-              className="inline-flex items-center justify-center min-w-10 min-h-10 rounded-full border border-zinc-300 dark:border-white/15 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-white/5 hover:border-zinc-950 dark:hover:border-[#D4FF00] active:scale-95 motion-reduce:active:scale-100 transition-[background-color,border-color,transform] duration-150 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+              className="inline-flex items-center justify-center min-w-10 min-h-10 rounded-full border border-zinc-300 dark:border-white/15 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-white/5 hover:border-[#635BFF] dark:hover:border-[#A89BFF] active:scale-95 motion-reduce:active:scale-100 transition-[background-color,border-color,transform] duration-150 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
             >
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>

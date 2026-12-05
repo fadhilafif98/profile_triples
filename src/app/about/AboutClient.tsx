@@ -234,7 +234,7 @@ export default function AboutClient() {
   }, [shouldReduceMotion])
 
   return (
-    <div className="bg-[#FAFAFA] dark:bg-[#08080A] text-zinc-900 dark:text-[#F4F4F6] pt-20 sm:pt-24 lg:pt-28 pb-32 sm:pb-40 selection:bg-[#D4FF00] selection:text-black min-h-screen transition-colors">
+    <div className="bg-[#FCFCFE] dark:bg-[#0B0A14] text-[#181624] dark:text-[#F6F5FA] pt-20 sm:pt-24 lg:pt-28 pb-32 sm:pb-40 selection:bg-[#635BFF]/20 dark:selection:bg-[#A89BFF]/30 min-h-screen transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumb items={[{ label: "About tripleS" }]} />
 
@@ -248,17 +248,17 @@ export default function AboutClient() {
           <div className="space-y-4 mb-8 sm:mb-12">
             <h1
               id="about-main-heading"
-              className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-display font-black tracking-tight text-zinc-950 dark:text-white leading-[1.05] sm:whitespace-nowrap"
+              className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-display font-black tracking-tight text-[#181624] dark:text-[#F6F5FA] leading-[1.05] sm:whitespace-nowrap"
             >
               <span className="gsap-reveal-title inline-block mr-2 sm:mr-3">About</span>
-              <span className="gsap-reveal-title font-accent text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-normal text-zinc-950 dark:text-[#D4FF00] inline-block px-1">
+              <span className="gsap-reveal-title font-accent text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-normal text-[#635BFF] dark:text-[#A89BFF] inline-block px-1">
                 tripleS
               </span>
             </h1>
 
-            <p className="gsap-reveal-title max-w-[68ch] text-base sm:text-lg lg:text-xl text-zinc-600 dark:text-zinc-300 font-medium leading-relaxed pt-1">
+            <p className="gsap-reveal-title max-w-[68ch] text-base sm:text-lg lg:text-xl text-[#66627A] dark:text-[#A39EB8] font-medium leading-relaxed pt-1">
               The Idol of All Possibilities &mdash; &lsquo;We are one and also twenty-four.&rsquo; Revealed from S1 SeoYeon to S24 JiYeon under MODHAUS, tripleS brings together 24 girls with special abilities (&lsquo;s&rsquo;) who unite as one group and form seasonal Dimensions shaped with{" "}
-              <span className="inline-flex items-baseline align-baseline text-zinc-950 dark:text-[#D4FF00]">
+              <span className="inline-flex items-baseline align-baseline text-[#635BFF] dark:text-[#A89BFF]">
                 <WavWordmark className="h-[0.85em] inline-block align-baseline -mb-px" />
               </span>.
             </p>
@@ -280,7 +280,7 @@ export default function AboutClient() {
             <figcaption className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400 px-1 pt-1">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className="inline-flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-950 dark:bg-[#D4FF00] shrink-0" aria-hidden="true" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#635BFF] dark:bg-[#A89BFF] shrink-0" aria-hidden="true" />
                   <span className="font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider">
                     2026 tripleS WORLD TOUR &apos;ANDLESS&apos; IN SEOUL
                   </span>
@@ -302,8 +302,8 @@ export default function AboutClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-8 border-t border-zinc-200/80 dark:border-white/10">
             {/* Block 01: From small 's' to big 'S' */}
             <div className="lg:col-span-6 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                <span className="font-bold text-zinc-950 dark:text-[#D4FF00]">01</span>
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#66627A] dark:text-[#A39EB8]">
+                <span className="font-bold text-[#635BFF] dark:text-[#A89BFF]">01</span>
                 <span aria-hidden="true">&bull;</span>
                 <span>FROM SMALL &apos;s&apos; TO BIG &apos;S&apos;</span>
               </div>
@@ -327,8 +327,8 @@ export default function AboutClient() {
 
             {/* Block 02: Key Milestones */}
             <div className="lg:col-span-6 space-y-4 lg:border-l lg:border-zinc-200/80 dark:lg:border-white/10 lg:pl-10">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                <span className="font-bold text-zinc-950 dark:text-[#D4FF00]">02</span>
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#66627A] dark:text-[#A39EB8]">
+                <span className="font-bold text-[#635BFF] dark:text-[#A89BFF]">02</span>
                 <span aria-hidden="true">&bull;</span>
                 <span>KEY MILESTONES</span>
               </div>
@@ -340,8 +340,8 @@ export default function AboutClient() {
               <dl className="divide-y divide-zinc-200/80 dark:divide-white/10 text-sm">
                 <div className="py-3.5 first:pt-1 space-y-1">
                   <dt className="flex items-center justify-between font-mono text-xs">
-                    <span className="text-zinc-950 dark:text-[#D4FF00] font-bold">2022.05.01</span>
-                    <span className="text-zinc-500 dark:text-zinc-400">GENESIS REVEAL</span>
+                    <span className="text-[#635BFF] dark:text-[#A89BFF] font-bold">2022.05.01</span>
+                    <span className="text-[#66627A] dark:text-[#A39EB8]">GENESIS REVEAL</span>
                   </dt>
                   <dd className="text-zinc-600 dark:text-zinc-300 leading-relaxed">
                     S1 Yoon SeoYeon revealed as first member without trainee background, commencing the public 24-member journey.
@@ -350,8 +350,8 @@ export default function AboutClient() {
 
                 <div className="py-3.5 space-y-1">
                   <dt className="flex items-center justify-between font-mono text-xs">
-                    <span className="text-zinc-950 dark:text-[#D4FF00] font-bold">2023.02.13</span>
-                    <span className="text-zinc-500 dark:text-zinc-400">ASSEMBLE DEBUT</span>
+                    <span className="text-[#635BFF] dark:text-[#A89BFF] font-bold">2023.02.13</span>
+                    <span className="text-[#66627A] dark:text-[#A39EB8]">ASSEMBLE DEBUT</span>
                   </dt>
                   <dd className="text-zinc-600 dark:text-zinc-300 leading-relaxed">
                     Initial 10-member formation debuts with <em>Rising</em>, winning <strong>Best New Female Artist</strong> at the 2023 MAMA Awards.
@@ -360,8 +360,8 @@ export default function AboutClient() {
 
                 <div className="py-3.5 space-y-1">
                   <dt className="flex items-center justify-between font-mono text-xs">
-                    <span className="text-zinc-950 dark:text-[#D4FF00] font-bold">2024.05.08</span>
-                    <span className="text-zinc-500 dark:text-zinc-400">OT24 LANDMARK</span>
+                    <span className="text-[#635BFF] dark:text-[#A89BFF] font-bold">2024.05.08</span>
+                    <span className="text-[#66627A] dark:text-[#A39EB8]">OT24 LANDMARK</span>
                   </dt>
                   <dd className="text-zinc-600 dark:text-zinc-300 leading-relaxed">
                     All 24 members officially unite for <em>ASSEMBLE24</em> (&apos;Girls Never Die&apos;), capturing their historic first terrestrial music show #1 trophy.
@@ -370,8 +370,8 @@ export default function AboutClient() {
 
                 <div className="py-3.5 last:pb-0 space-y-1">
                   <dt className="flex items-center justify-between font-mono text-xs">
-                    <span className="text-zinc-950 dark:text-[#D4FF00] font-bold">2026.10</span>
-                    <span className="text-zinc-500 dark:text-zinc-400">4TH WORLD TOUR</span>
+                    <span className="text-[#635BFF] dark:text-[#A89BFF] font-bold">2026.10</span>
+                    <span className="text-[#66627A] dark:text-[#A39EB8]">4TH WORLD TOUR</span>
                   </dt>
                   <dd className="text-zinc-600 dark:text-zinc-300 leading-relaxed">
                     All 24 members kick off the <em>ANDLESS</em> World Tour at Jangchung Arena in Seoul, showcasing full group mastery.
@@ -390,7 +390,7 @@ export default function AboutClient() {
               className="text-3xl sm:text-4xl lg:text-5xl font-display font-black tracking-tight text-zinc-950 dark:text-white leading-[1.1]"
             >
               Cosmo : the{" "}
-              <span className="font-accent text-4xl sm:text-5xl lg:text-6xl font-normal text-zinc-950 dark:text-[#D4FF00] inline-block px-1">
+              <span className="font-accent text-4xl sm:text-5xl lg:text-6xl font-normal text-[#635BFF] dark:text-[#A89BFF] inline-block px-1">
                 Gate.
               </span>
             </h2>
@@ -408,7 +408,7 @@ export default function AboutClient() {
                     01
                   </span>
                   <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
-                    <Radio className="w-4 h-4 text-zinc-950 dark:text-[#D4FF00]" aria-hidden="true" />
+                    <Radio className="w-4 h-4 text-[#635BFF] dark:text-[#A89BFF]" aria-hidden="true" />
                     <span>DAILY REALITY</span>
                   </div>
                 </div>
@@ -432,7 +432,7 @@ export default function AboutClient() {
                     02
                   </span>
                   <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
-                    <Layers className="w-4 h-4 text-zinc-950 dark:text-[#D4FF00]" aria-hidden="true" />
+                    <Layers className="w-4 h-4 text-[#635BFF] dark:text-[#A89BFF]" aria-hidden="true" />
                     <span>COLLECTIBLE PHOTOCARDS</span>
                   </div>
                 </div>
@@ -456,7 +456,7 @@ export default function AboutClient() {
                     03
                   </span>
                   <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
-                    <Boxes className="w-4 h-4 text-zinc-950 dark:text-[#D4FF00]" aria-hidden="true" />
+                    <Boxes className="w-4 h-4 text-[#635BFF] dark:text-[#A89BFF]" aria-hidden="true" />
                     <span>ROTATING SUB-UNITS</span>
                   </div>
                 </div>
@@ -482,7 +482,7 @@ export default function AboutClient() {
               className="text-3xl sm:text-4xl lg:text-5xl font-display font-black tracking-tight text-zinc-950 dark:text-white leading-[1.15]"
             >
               One and Also{" "}
-              <span className="font-accent text-4xl sm:text-5xl lg:text-6xl font-normal text-zinc-950 dark:text-[#D4FF00] inline-block px-1">
+              <span className="font-accent text-4xl sm:text-5xl lg:text-6xl font-normal text-[#635BFF] dark:text-[#A89BFF] inline-block px-1">
                 Twenty-Four.
               </span>
             </h2>
@@ -502,7 +502,7 @@ export default function AboutClient() {
                 <Link
                   key={member.id}
                   href={`/members/${member.slug}`}
-                  className="group relative flex items-center justify-between gap-2 px-3.5 py-4 bg-[#FAFAFA] dark:bg-[#08080A] hover:bg-zinc-100/80 dark:hover:bg-[#111116] transition-colors"
+                  className="group relative flex items-center justify-between gap-2 px-3.5 py-4 bg-[#FCFCFE] dark:bg-[#0B0A14] hover:bg-[#F5F3FA] dark:hover:bg-[#141224] transition-colors"
                 >
                   {/* Signature MODHAUS color top bar */}
                   <span
@@ -520,17 +520,17 @@ export default function AboutClient() {
                       aria-hidden="true"
                     />
                     <div className="min-w-0">
-                      <span className="block font-mono text-xs text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-950 dark:group-hover:text-[#D4FF00] font-bold transition-colors leading-tight">
+                      <span className="block font-mono text-xs text-[#66627A] dark:text-[#A39EB8] group-hover:text-[#635BFF] dark:group-hover:text-[#A89BFF] font-bold transition-colors leading-tight">
                         {formattedId}
                       </span>
-                      <span className="block font-display font-bold text-sm text-zinc-950 dark:text-white truncate">
+                      <span className="block font-display font-bold text-sm text-[#181624] dark:text-[#F6F5FA] truncate">
                         {member.name}
                       </span>
                     </div>
                   </div>
 
                   <ArrowUpRight
-                    className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 group-hover:text-zinc-950 dark:group-hover:text-[#D4FF00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"
+                    className="w-3.5 h-3.5 text-[#66627A] dark:text-[#A39EB8] group-hover:text-[#635BFF] dark:group-hover:text-[#A89BFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"
                     aria-hidden="true"
                   />
                 </Link>
@@ -540,12 +540,12 @@ export default function AboutClient() {
 
           <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-zinc-500 dark:text-zinc-400">
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-zinc-950 dark:bg-[#D4FF00]" aria-hidden="true" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#635BFF] dark:bg-[#A89BFF]" aria-hidden="true" />
               <span>All 24 artists in official reveal order (S1&ndash;S24)</span>
             </div>
             <Link
               href="/members"
-              className="nav-draw-link inline-flex items-center gap-1.5 text-zinc-950 dark:text-[#D4FF00] font-bold self-start sm:self-auto"
+              className="nav-draw-link inline-flex items-center gap-1.5 text-[#635BFF] dark:text-[#A89BFF] font-sans font-semibold self-start sm:self-auto"
             >
               <span>Explore full 24-member profiles directory</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -561,7 +561,7 @@ export default function AboutClient() {
               className="text-3xl sm:text-4xl lg:text-5xl font-display font-black tracking-tight text-zinc-950 dark:text-white leading-[1.1]"
             >
               The tripleS{" "}
-              <span className="font-accent text-4xl sm:text-5xl lg:text-6xl font-normal text-zinc-950 dark:text-[#D4FF00] inline-block px-1">
+              <span className="font-accent text-4xl sm:text-5xl lg:text-6xl font-normal text-[#635BFF] dark:text-[#A89BFF] inline-block px-1">
                 Eras.
               </span>
             </h2>
@@ -585,10 +585,10 @@ export default function AboutClient() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveEraIndex(idx)}
-                  className={`relative pb-4 pt-3 px-2 sm:px-3 text-left border-b border-zinc-200/80 dark:border-white/10 transition-colors cursor-pointer ${
+                  className={`relative pb-4 pt-3 px-2 sm:px-3 text-left border-b border-[#181624]/10 dark:border-white/10 transition-colors cursor-pointer ${
                     isActive
-                      ? "text-zinc-950 dark:text-[#D4FF00]"
-                      : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white"
+                      ? "text-[#635BFF] dark:text-[#A89BFF]"
+                      : "text-[#66627A] dark:text-[#A39EB8] hover:text-[#181624] dark:hover:text-[#F6F5FA]"
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-mono mb-1">
@@ -601,7 +601,7 @@ export default function AboutClient() {
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-0 -bottom-px h-0.5 bg-zinc-950 dark:bg-[#D4FF00]"
+                      className="absolute inset-x-0 -bottom-px h-0.5 bg-[#635BFF] dark:bg-[#A89BFF]"
                     />
                   )}
                 </button>
@@ -627,8 +627,8 @@ export default function AboutClient() {
               </div>
 
               <div className="space-y-4">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                  <span className="font-bold text-zinc-950 dark:text-[#D4FF00]">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#66627A] dark:text-[#A39EB8]">
+                  <span className="font-bold text-[#635BFF] dark:text-[#A89BFF]">
                     ERA 0{activeEraIndex + 1}
                   </span>
                   <span aria-hidden="true">&bull;</span>
@@ -656,7 +656,7 @@ export default function AboutClient() {
                   <div className="divide-y divide-zinc-200/70 dark:divide-white/10">
                     {TIMELINE_ERAS[activeEraIndex].keyReleases.map((release, i) => (
                       <div key={i} className="py-2.5 first:pt-0 flex items-center gap-2.5 text-sm font-mono text-zinc-800 dark:text-zinc-200">
-                        <span className="w-1.5 h-1.5 rounded-full bg-zinc-950 dark:bg-[#D4FF00] shrink-0" aria-hidden="true" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#635BFF] dark:bg-[#A89BFF] shrink-0" aria-hidden="true" />
                         <span>{release}</span>
                       </div>
                     ))}
@@ -689,7 +689,7 @@ export default function AboutClient() {
               className="text-3xl sm:text-4xl lg:text-5xl font-display font-black tracking-tight text-zinc-950 dark:text-white leading-[1.15]"
             >
               The Fandom{" "}
-              <span className="font-accent text-4xl sm:text-5xl lg:text-6xl font-normal text-zinc-950 dark:text-[#D4FF00] inline-block px-1">
+              <span className="font-accent text-4xl sm:text-5xl lg:text-6xl font-normal text-[#635BFF] dark:text-[#A89BFF] inline-block px-1">
                 Lexicon.
               </span>
             </h2>
@@ -705,7 +705,7 @@ export default function AboutClient() {
                 className="border-t border-zinc-200/80 dark:border-white/10 py-6 space-y-2.5"
               >
                 <div className="flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                  <span className="font-bold text-zinc-950 dark:text-[#D4FF00] tabular-nums">
+                  <span className="font-bold text-[#635BFF] dark:text-[#A89BFF] tabular-nums">
                     {item.index}
                   </span>
                   <span className="uppercase tracking-wider">
@@ -736,7 +736,7 @@ export default function AboutClient() {
               className="text-3xl sm:text-4xl lg:text-5xl font-display font-black tracking-tight text-zinc-950 dark:text-white leading-[1.1]"
             >
               Official{" "}
-              <span className="font-accent text-4xl sm:text-5xl lg:text-6xl font-normal text-zinc-950 dark:text-[#D4FF00] inline-block px-1">
+              <span className="font-accent text-4xl sm:text-5xl lg:text-6xl font-normal text-[#635BFF] dark:text-[#A89BFF] inline-block px-1">
                 Channels.
               </span>
             </h2>
@@ -782,7 +782,7 @@ export default function AboutClient() {
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-display font-bold text-base sm:text-lg text-zinc-950 dark:text-white group-hover:text-zinc-950 dark:group-hover:text-[#D4FF00] transition-colors truncate">
+                        <h3 className="font-display font-bold text-base sm:text-lg text-[#181624] dark:text-[#F6F5FA] group-hover:text-[#635BFF] dark:group-hover:text-[#A89BFF] transition-colors truncate">
                           {portal.name}
                         </h3>
                         <span className="text-xs font-mono uppercase text-zinc-500 dark:text-zinc-400 shrink-0">
@@ -801,7 +801,7 @@ export default function AboutClient() {
                   </div>
 
                   {/* Col 3: CTA & Arrow (3 cols, right-aligned) */}
-                  <div className="md:col-span-3 flex items-center justify-start md:justify-end gap-2 text-xs font-mono font-bold text-zinc-950 dark:text-white group-hover:text-zinc-950 dark:group-hover:text-[#D4FF00] transition-colors">
+                  <div className="md:col-span-3 flex items-center justify-start md:justify-end gap-2 text-xs font-sans font-semibold text-[#181624] dark:text-[#F6F5FA] group-hover:text-[#635BFF] dark:group-hover:text-[#A89BFF] transition-colors">
                     <span>{portal.action}</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
                   </div>

@@ -38,6 +38,10 @@
   @media (prefers-reduced-motion: no-preference) {
     clip-path: inset(21% 29% 21% 29% round 24px);
   }
+
+  @media (prefers-reduced-motion: no-preference) and (orientation: portrait) {
+    clip-path: inset(32% 7% 32% 7% round 24px);
+  }
 }
 
 .scroll-expand__media {

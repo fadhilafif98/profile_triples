@@ -98,6 +98,7 @@ export default function ScrollExpand({
   const overlayRef = useRef<HTMLDivElement>(null)
   const scrimRef = useRef<HTMLDivElement>(null)
   const hintRef = useRef<HTMLDivElement>(null)
+  const boundsRef = useRef({ startWidth, startHeight })
 
   const propsRef = useRef<ScrollExpandConfig>({
     startWidth,
@@ -162,9 +163,10 @@ export default function ScrollExpand({
     const c = propsRef.current
 
     const e = smoothstep(0, 1, p)
+    const { startWidth: sw, startHeight: sh } = boundsRef.current
 
-    const w = c.startWidth + (100 - c.startWidth) * e
-    const h = c.startHeight + (100 - c.startHeight) * e
+    const w = sw + (100 - sw) * e
+    const h = sh + (100 - sh) * e
     const ix = Math.max(0, (100 - w) / 2)
     const iy = Math.max(0, (100 - h) / 2)
     const r = c.startRadius + (c.endRadius - c.startRadius) * e
@@ -220,6 +222,20 @@ export default function ScrollExpand({
         : `${stageH}px`
 
       const w = root.clientWidth || stageH
+      const stageRatio = w / stageH
+      // Keep starting frame proportional on narrow/portrait viewports instead of collapsing into a tall strip
+      const effectiveStartWidth = clamp(
+        c.startWidth * (1.5 / Math.max(stageRatio, 0.25)),
+        c.startWidth,
+        86
+      )
+      const minAspect = Math.min(1.15, (c.startWidth / Math.max(c.startHeight, 1)) * 1.6)
+      const maxHeightForAspect = (effectiveStartWidth * stageRatio) / Math.max(minAspect, 0.1)
+      boundsRef.current = {
+        startWidth: effectiveStartWidth,
+        startHeight: clamp(Math.min(c.startHeight, maxHeightForAspect), 20, 100),
+      }
+
       // Keep max <= 2.5x min in rem so 200% browser zoom & OS text scaling stay compliant
       stage.style.setProperty("--se-title-size", `${clamp((w * 0.075) / 16, 2.1, 5.25)}rem`)
     }

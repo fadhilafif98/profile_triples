@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import dynamic from "next/dynamic"
 import HeroSection from "@/components/home/hero-section"
+import MemberQuickStrip from "@/components/home/member-quick-strip"
 import DimensionsCardStack from "@/components/home/dimensions-card-stack"
 import { getAllMembers } from "@/lib/members"
 import { getAllAlbums } from "@/lib/albums"
@@ -44,15 +45,15 @@ export default function Home() {
   const allSubUnits = getAllSubUnits()
 
   return (
-    <div className="relative bg-[#fafafa] dark:bg-[#08080A] text-zinc-900 dark:text-white selection:bg-[#D4FF00] selection:text-black transition-colors">
+    <div className="relative bg-[#FCFCFE] dark:bg-[#0B0A14] text-[#181624] dark:text-[#F6F5FA] selection:bg-[#635BFF]/20 dark:selection:bg-[#A89BFF]/30 transition-colors">
       {/* 1. Full-Viewport K-Pop Editorial Hero */}
-      <HeroSection />
+      <HeroSection latestAlbum={allAlbums[0]} />
 
       {/* 2. Pinned MV Showreel & Editorial Statement */}
       <VideoShowreelSection />
 
-      {/* 3. How tripleS Works (Unboxed Objekt Fan + 3-Step Flow) */}
-      <HowItWorksSection members={membersList} />
+      {/* 3. Full-Width 24-Member Filmstrip Lookbook */}
+      <MemberQuickStrip members={membersList} />
 
       {/* 4. Music Archive (Unboxed Vinyl Sleeve + Spotify + Record Crate) */}
       <MusicArchiveSection albums={allAlbums} />
@@ -60,7 +61,10 @@ export default function Home() {
       {/* 5. Featured Dimensions (24-Matrix Dimension Assembler) */}
       <DimensionsCardStack subUnits={allSubUnits} members={membersList} />
 
-      {/* 6. Upcoming Birthdays */}
+      {/* 6. COSMO & Objekts (Interactive Objekt Showcase) */}
+      <HowItWorksSection members={membersList} />
+
+      {/* 7. Upcoming Birthdays */}
       <BirthdayCountdown members={membersList} />
     </div>
   )

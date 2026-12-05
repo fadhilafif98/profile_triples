@@ -58,12 +58,12 @@ export default function RootLayout({
           referrerPolicy="no-referrer"
         />
       </head>
-      <body className={`${manrope.variable} ${pinyonScript.variable} ${jetbrainsMono.variable} font-sans antialiased selection:bg-[#D4FF00] selection:text-black`}>
+      <body className={`${manrope.variable} ${pinyonScript.variable} ${jetbrainsMono.variable} font-sans antialiased selection:bg-[#635BFF]/20 selection:text-[#181624] dark:selection:bg-[#A89BFF]/30 dark:selection:text-[#F6F5FA]`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           {/* Skip to Main Content Link for Keyboard / Screen Reader Accessibility (WCAG 2.4.1) */}
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-zinc-900 focus:text-white dark:focus:bg-white dark:focus:text-black focus:rounded-full focus:shadow-xl focus:font-mono focus:text-xs focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-[#D4FF00]"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#635BFF] focus:text-white dark:focus:bg-[#A89BFF] dark:focus:text-[#0B0A14] focus:rounded-full focus:shadow-xl focus:font-sans focus:font-semibold focus:text-xs focus:outline-none focus:ring-2 focus:ring-[#635BFF] dark:focus:ring-[#A89BFF]"
           >
             Skip to main content
           </a>

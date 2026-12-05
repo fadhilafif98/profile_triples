@@ -84,7 +84,7 @@ export const OFFICIAL_MEMBER_COLORS: Record<number, string> = {
 }
 
 export function getMemberColor(id: number): string {
-  return OFFICIAL_MEMBER_COLORS[id] || "#D4FF00"
+  return OFFICIAL_MEMBER_COLORS[id] || "#635BFF"
 }
 
 function parseHexRgb(hex: string): [number, number, number] | null {

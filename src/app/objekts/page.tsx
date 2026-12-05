@@ -37,7 +37,7 @@ export default async function ObjektsPage() {
   const initialData = await getInitialObjektsSnapshot();
 
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#fafafa] dark:bg-[#08080A]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#FCFCFE] dark:bg-[#0B0A14]" />}>
       <ObjektsClient
         initialObjekts={initialData.objekts}
         initialGroups={initialData.groups}

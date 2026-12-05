@@ -5,22 +5,22 @@ import { ArrowLeft, Home } from "lucide-react"
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#08080A] text-zinc-950 dark:text-[#F4F4F6] flex flex-col items-center justify-center px-4 selection:bg-[#D4FF00] selection:text-black transition-colors">
+    <div className="min-h-screen bg-[#FCFCFE] dark:bg-[#0B0A14] text-[#181624] dark:text-[#F6F5FA] flex flex-col items-center justify-center px-4 selection:bg-[#635BFF]/20 selection:text-[#181624] dark:selection:bg-[#A89BFF]/30 dark:selection:text-[#F6F5FA] transition-colors">
       <div className="max-w-md w-full text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200/80 dark:border-white/10 text-xs font-mono uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
-          <span className="w-1.5 h-1.5 rounded-full bg-zinc-950 dark:bg-[#D4FF00]" aria-hidden="true" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F3FA] dark:bg-[#141224] border border-[#181624]/8 dark:border-white/10 text-xs font-mono uppercase tracking-widest text-[#66627A] dark:text-[#A39EB8]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#635BFF] dark:bg-[#A89BFF]" aria-hidden="true" />
           <span>404 &bull; Dimension Not Found</span>
         </div>
 
-        <h1 className="text-8xl md:text-9xl font-display font-black tracking-tight text-zinc-950 dark:text-white">
+        <h1 className="text-8xl md:text-9xl font-display font-black tracking-tight text-[#181624] dark:text-[#F6F5FA]">
           404
         </h1>
 
         <div className="space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-display font-black text-zinc-950 dark:text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-display font-black text-[#181624] dark:text-[#F6F5FA] tracking-tight">
             Page Not Found
           </h2>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">
+          <p className="text-sm text-[#66627A] dark:text-[#A39EB8] leading-relaxed font-sans">
             The member profile, Dimension, or release you are looking for could not be found.
           </p>
         </div>

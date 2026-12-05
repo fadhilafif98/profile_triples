@@ -7,7 +7,7 @@ import { useTheme } from "next-themes"
 // Curated official tripleS colors cycling sequentially on each transition
 // Single clean solid color per transition with minimalist simplicity & aesthetics
 const TRANSITION_PALETTE = [
-  { dark: "#D4FF00", light: "#09090B", name: "Acid Voltage / Carbon" },
+  { dark: "#A89BFF", light: "#635BFF", name: "COSMO Lavender / Periwinkle" },
   { dark: "#8801FF", light: "#7C3AED", name: "S2 HyeRin Violet" },
   { dark: "#D10A70", light: "#BE185D", name: "S5 YooYeon Magenta" },
   { dark: "#17A7FE", light: "#0284C7", name: "S1 SeoYeon Azure" },
@@ -291,7 +291,7 @@ export default function PageTransition() {
       {/* 1. Backdrop Scrim (no backdrop-blur on 100vw layer to keep SVG sweep at 60fps) */}
       <div
         ref={backdropRef}
-        className="absolute inset-0 bg-[#FAFAFA]/95 dark:bg-[#08080A]/95 opacity-0"
+        className="absolute inset-0 bg-[#FCFCFE]/95 dark:bg-[#0B0A14]/95 opacity-0"
       />
 
       {/* 2. Fluid Single-Color SVG Ribbon Canvas (140% oversized shape) */}
@@ -307,7 +307,7 @@ export default function PageTransition() {
             ref={pathGlowRef}
             d={CALLIGRAPHY_RIBBON_PATH}
             fill="none"
-            stroke="#D4FF00"
+            stroke="#635BFF"
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeDasharray="4636 4636"
@@ -321,7 +321,7 @@ export default function PageTransition() {
             ref={pathCoreRef}
             d={CALLIGRAPHY_RIBBON_PATH}
             fill="none"
-            stroke="#D4FF00"
+            stroke="#635BFF"
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeDasharray="4636 4636"

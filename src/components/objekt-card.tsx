@@ -73,7 +73,7 @@ function ObjektCard({
         type="button"
         onClick={() => onSelect && onSelect(activeObjekt, variants)}
         aria-label={`Inspect ${activeObjekt.member} ${activeObjekt.season} Objekt #${activeObjekt.collectionNo}`}
-        className="absolute inset-0 z-10 cursor-pointer rounded-xl sm:rounded-2xl md:rounded-3xl bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+        className="absolute inset-0 z-10 cursor-pointer rounded-xl sm:rounded-2xl md:rounded-3xl bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
       />
 
       {/* Pure 3D transform pivot: NO background/border here so nothing at Z=0 slices the rotating card */}
@@ -85,7 +85,7 @@ function ObjektCard({
         >
           {/* Front Side */}
           <div
-            className="absolute inset-0 w-full h-full rounded-xl sm:rounded-2xl md:rounded-3xl overflow-hidden bg-zinc-100 dark:bg-[#0D0D12] border border-zinc-200/80 dark:border-white/10 shadow-sm group-hover:shadow-2xl transition-[box-shadow,border-color] duration-300 isolate"
+            className="absolute inset-0 w-full h-full rounded-xl sm:rounded-2xl md:rounded-3xl overflow-hidden bg-[#F5F3FA] dark:bg-[#141224] border border-[#181624]/10 dark:border-white/10 shadow-sm group-hover:shadow-2xl transition-[box-shadow,border-color] duration-300 isolate"
             style={{
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",
@@ -133,7 +133,7 @@ function ObjektCard({
 
           {/* Back Side (Lazy loaded on flip; never reuses front photo if back is missing) */}
           <div
-            className="absolute inset-0 w-full h-full rounded-xl sm:rounded-2xl md:rounded-3xl overflow-hidden bg-[#08080A] border border-zinc-200/80 dark:border-white/10 shadow-sm group-hover:shadow-2xl transition-[box-shadow,border-color] duration-300 isolate"
+            className="absolute inset-0 w-full h-full rounded-xl sm:rounded-2xl md:rounded-3xl overflow-hidden bg-[#0B0A14] border border-[#181624]/10 dark:border-white/10 shadow-sm group-hover:shadow-2xl transition-[box-shadow,border-color] duration-300 isolate"
             style={{
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",
@@ -157,7 +157,7 @@ function ObjektCard({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full bg-[#08080A]" />
+              <div className="w-full h-full bg-[#0B0A14]" />
             )}
 
             {/* Holographic Photocard Foil Overlay (active face only) */}
@@ -204,7 +204,7 @@ function ObjektCard({
                 title={`${variant.collectionNo} (${variant.onOffline || "edition"})`}
                 className={`min-w-6 min-h-6 px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-mono font-bold leading-none transition-colors ${
                   isActive
-                    ? "bg-white text-zinc-950 dark:bg-[#D4FF00] dark:text-black shadow-sm"
+                    ? "bg-[#635BFF] text-white dark:bg-[#A89BFF] dark:text-[#0B0A14] shadow-sm"
                     : "text-white/75 hover:text-white"
                 }`}
               >

@@ -6,17 +6,22 @@ import Link from "next/link"
 import { motion, AnimatePresence } from "motion/react"
 import gsap from "gsap"
 import {
-  Disc3,
   Search,
+  SearchX,
   ArrowUpRight,
   LayoutGrid,
   LayoutList,
   ArrowRight,
+  Play,
+  Shuffle,
+  ListMusic,
+  Heart,
 } from "lucide-react"
 import { FaSpotify } from "react-icons/fa"
 import Breadcrumb from "@/components/breadcrumb"
 import WavWordmark from "@/components/wav-wordmark"
-import { albumsList } from "@/lib/albums"
+import AlbumRail from "@/components/album-rail"
+import { albums, albumsList } from "@/lib/albums"
 import { useSafeReducedMotion } from "@/lib/a11y"
 import type { Album } from "@/types/album"
 
@@ -69,6 +74,178 @@ function getSpotifyEmbedUrl(url: string): string {
     : `${clean}?utm_source=generator&theme=0`
 }
 
+const POSTER_PALETTES: readonly [string, string, string, string, string, string][] = [
+  ["#1A1817", "#3A312A", "#5C4D3C", "#7C6850", "#A68E78", "#C8BEB4"],
+  ["#11131A", "#23293A", "#3B4664", "#586891", "#8596BE", "#B8C4DF"],
+  ["#191216", "#3D1D2B", "#692B44", "#994264", "#C96D91", "#E7A8C0"],
+  ["#131A17", "#23382F", "#38594B", "#527C6A", "#7DA694", "#B3CEC2"],
+  ["#1C1712", "#423222", "#6E5236", "#9C774E", "#C49E72", "#E2CBB0"],
+  ["#15141C", "#2E2A42", "#4B446B", "#6F6699", "#988FC2", "#C6C0E0"],
+]
+
+const BARCODE_HEIGHTS = [4, 9, 14, 7, 16, 11, 5, 13, 18, 9, 15, 6, 12, 17, 8, 14, 10, 5]
+
+function getPosterPalette(id: string): readonly [string, string, string, string, string, string] {
+  let hash = 0
+  for (let i = 0; i < id.length; i++) {
+    hash = (hash * 31 + id.charCodeAt(i)) >>> 0
+  }
+  return POSTER_PALETTES[hash % POSTER_PALETTES.length]
+}
+
+interface AlbumPosterCardProps {
+  album: Album
+  catalogNo: number
+  isSelected?: boolean
+  priority?: boolean
+  onInspect: () => void
+  inspectLabel: string
+  variant?: "featured" | "crate" | "spreads"
+}
+
+function AlbumPosterCard({
+  album,
+  catalogNo,
+  isSelected = false,
+  priority = false,
+  onInspect,
+  inspectLabel,
+  variant = "crate",
+}: AlbumPosterCardProps) {
+  const palette = getPosterPalette(album.id)
+  const imageSizes =
+    variant === "featured"
+      ? "(max-width: 640px) 90vw, (max-width: 1024px) 420px, 440px"
+      : variant === "spreads"
+        ? "(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 400px"
+        : "(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
+
+  return (
+    <div
+      className={`group/poster flex flex-col p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#141224] text-[#181624] dark:text-[#F6F5FA] border transition-all duration-300 ${
+        isSelected
+          ? "border-[#635BFF] dark:border-[#A89BFF] shadow-[0_16px_40px_-14px_rgba(99,91,255,0.22)] dark:shadow-[0_16px_44px_-14px_rgba(168,155,255,0.2)]"
+          : "border-[#181624]/8 dark:border-white/10 shadow-[0_8px_28px_-12px_rgba(24,22,36,0.12)] dark:shadow-[0_12px_32px_-14px_rgba(0,0,0,0.65)] hover:border-[#635BFF]/35 dark:hover:border-[#A89BFF]/35 hover:shadow-[0_14px_36px_-12px_rgba(99,91,255,0.18)]"
+      }`}
+    >
+      {/* 1. Clean 1:1 Square Cover Art (Zero Text Overlaid) */}
+      <button
+        type="button"
+        onClick={onInspect}
+        aria-label={inspectLabel}
+        className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#F5F3FA] dark:bg-[#0B0A14] cursor-pointer block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
+      >
+        <Image
+          src={album.cover}
+          alt={`${album.title} album cover`}
+          fill
+          sizes={imageSizes}
+          preload={priority}
+          fetchPriority={priority ? "high" : undefined}
+          loading={priority || isSelected ? "eager" : "lazy"}
+          className="object-cover transition-transform duration-500 ease-out-expo group-hover/poster:scale-[1.02] motion-reduce:transition-none motion-reduce:transform-none"
+        />
+      </button>
+
+      {/* 2. 6-Segment Color Palette Bar */}
+      <div
+        aria-hidden="true"
+        className="mt-3 sm:mt-3.5 h-2.5 sm:h-3 w-full grid grid-cols-6 overflow-hidden rounded-xs"
+      >
+        {palette.map((hex, i) => (
+          <span key={`${album.id}-swatch-${i}`} style={{ backgroundColor: hex }} />
+        ))}
+      </div>
+
+      {/* 3. Title & Meta Row */}
+      <div className="mt-3 flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          {variant === "crate" ? (
+            <h3 className="font-display font-black uppercase tracking-tight text-lg sm:text-xl leading-none text-[#181624] dark:text-[#F6F5FA]">
+              <button
+                type="button"
+                onClick={onInspect}
+                className="text-left block w-full uppercase truncate cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] rounded-xs"
+              >
+                {album.title}
+              </button>
+            </h3>
+          ) : (
+            <button
+              type="button"
+              onClick={onInspect}
+              className="text-left block w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] rounded-xs"
+            >
+              <span className="block font-display font-black uppercase tracking-tight text-lg sm:text-xl leading-none text-[#181624] dark:text-[#F6F5FA] truncate">
+                {album.title}
+              </span>
+            </button>
+          )}
+          <p className="mt-1 text-xs sm:text-sm font-medium text-zinc-700 dark:text-zinc-300 truncate">
+            {album.unit ?? "tripleS"}
+          </p>
+        </div>
+
+        <div className="shrink-0 flex flex-col items-end gap-1.5">
+          <span className="font-mono text-xs sm:text-sm font-semibold tabular-nums text-zinc-700 dark:text-zinc-300">
+            #{String(catalogNo).padStart(2, "0")}
+          </span>
+          <div className="flex items-center gap-1.5 text-[#66627A] dark:text-[#A39EB8]" aria-hidden="true">
+            <span className="w-4 h-4 rounded-full bg-[#635BFF] text-white dark:bg-[#A89BFF] dark:text-[#0B0A14] inline-flex items-center justify-center">
+              <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
+            </span>
+            <Shuffle className="w-3 h-3" />
+            <ListMusic className="w-3 h-3" />
+            <Heart className="w-3 h-3 fill-current" />
+          </div>
+        </div>
+      </div>
+
+      {/* 4. Editorial Description Block */}
+      <p className="mt-3 text-[11px] sm:text-xs leading-relaxed text-zinc-700 dark:text-zinc-300 line-clamp-3 min-h-13">
+        {album.description}
+      </p>
+
+      {/* 5. Poster Footer Row: Spotify Barcode (Left) + 2-Line Micro-Metadata (Right) */}
+      <div className="mt-4 pt-3 border-t border-zinc-300/70 dark:border-white/10 flex items-center justify-between gap-2">
+        <a
+          href={album.spotifyLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Listen to ${album.title} on Spotify`}
+          className="inline-flex items-center gap-2 min-h-6 pointer-coarse:min-h-11 text-[#181624] dark:text-[#F6F5FA] hover:opacity-75 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] rounded-xs py-0.5"
+        >
+          <FaSpotify className="w-4 h-4 shrink-0 text-[#635BFF] dark:text-[#A89BFF]" aria-hidden="true" />
+          <svg
+            width="68"
+            height="18"
+            viewBox="0 0 68 18"
+            fill="currentColor"
+            aria-hidden="true"
+            className="h-4 w-auto"
+          >
+            {BARCODE_HEIGHTS.map((h, idx) => (
+              <rect
+                key={idx}
+                x={idx * 3.8}
+                y={(18 - h) / 2}
+                width="2"
+                height={h}
+                rx="1"
+              />
+            ))}
+          </svg>
+        </a>
+
+        <div className="font-mono text-[10px] leading-tight text-right text-zinc-600 dark:text-zinc-400 shrink-0">
+          <div>{album.releaseDate}</div>
+          <div className="uppercase">{album.type}</div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function AlbumsClient() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("All")
   const [searchQuery, setSearchQuery] = useState("")
@@ -76,9 +253,22 @@ export default function AlbumsClient() {
   const [sortOrder, setSortOrder] = useState<SortOrder>("newest")
   const shouldReduceMotion = useSafeReducedMotion()
 
-  // Featured Hero Record (defaults to newest: LOVE&POP pt. 1)
+  // Featured Hero Record (defaults to newest)
   const [featuredAlbum, setFeaturedAlbum] = useState<Album>(
     albumsList[albumsList.length - 1]
+  )
+  // Debounced album for Spotify iframe so rapid rail scrubbing doesn't spam reloads
+  const [settledAlbum, setSettledAlbum] = useState<Album>(featuredAlbum)
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setSettledAlbum(featuredAlbum)
+    }, 350)
+    return () => window.clearTimeout(timer)
+  }, [featuredAlbum])
+
+  const featuredIndex = Math.max(
+    0,
+    albums.findIndex((a) => a.id === featuredAlbum.id)
   )
 
   // GSAP Kinetic Header Reveal
@@ -179,26 +369,26 @@ export default function AlbumsClient() {
   }, [selectedCategory, searchQuery, sortOrder])
 
   const featuredUnitLink = getUnitLink(featuredAlbum.unit)
-  const featuredEmbedUrl = getSpotifyEmbedUrl(featuredAlbum.spotifyLink)
+  const featuredEmbedUrl = getSpotifyEmbedUrl(settledAlbum.spotifyLink)
 
   return (
-    <div className="bg-[#FAFAFA] dark:bg-[#08080A] text-zinc-900 dark:text-[#F4F4F6] pt-18 sm:pt-24 lg:pt-28 pb-20 sm:pb-36 selection:bg-[#D4FF00] selection:text-black min-h-dvh transition-colors">
+    <div className="bg-[#FCFCFE] dark:bg-[#0B0A14] text-[#181624] dark:text-[#F6F5FA] pt-18 sm:pt-24 lg:pt-28 pb-20 sm:pb-36 selection:bg-[#635BFF]/20 dark:selection:bg-[#A89BFF]/30 min-h-dvh transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumb items={[{ label: "Discography" }]} />
 
         {/* ── 1. Unboxed Editorial Header (Pure Typography & Breathing Room) ── */}
-        <header ref={headerRef} className="pt-2 pb-6 sm:pb-12 border-b border-zinc-200/70 dark:border-white/10">
+        <header ref={headerRef} className="pt-2 pb-6 sm:pb-12 border-b border-[#181624]/10 dark:border-white/10">
           <div className="space-y-3">
-            <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-display font-black tracking-tight text-zinc-950 dark:text-white leading-[1.05] sm:whitespace-nowrap">
+            <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-display font-black tracking-tight text-[#181624] dark:text-[#F6F5FA] leading-[1.05] sm:whitespace-nowrap">
               <span className="gsap-title-word inline-block mr-2 sm:mr-3">Official</span>
-              <span className="gsap-title-word font-accent text-4xl xs:text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-normal text-zinc-950 dark:text-[#D4FF00] inline-block px-1">
+              <span className="gsap-title-word font-accent text-4xl xs:text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-normal text-[#635BFF] dark:text-[#A89BFF] inline-block px-1">
                 Discography
               </span>
             </h1>
 
-            <p className="gsap-subtext text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed pt-1">
+            <p className="gsap-subtext text-base sm:text-lg text-[#66627A] dark:text-[#A39EB8] max-w-2xl leading-relaxed pt-1">
               The complete sonic journey of tripleS and its Dimensions, voted into existence by{" "}
-              <span className="inline-flex items-baseline align-baseline text-zinc-950 dark:text-[#D4FF00]">
+              <span className="inline-flex items-baseline align-baseline text-[#635BFF] dark:text-[#A89BFF]">
                 <WavWordmark className="h-[0.85em] inline-block align-baseline -mb-px" />
               </span>{" "}
               through Grand Gravity events across each era.
@@ -206,89 +396,50 @@ export default function AlbumsClient() {
           </div>
         </header>
 
-        {/* ── 2. Featured Comeback (Unboxed: The Record is the Hero) ── */}
+        {/* ── 2. Featured Comeback (3D Album Rail + Editorial Details) ── */}
         <section
           id="featured-record-section"
           aria-labelledby="featured-record-title"
-          className="py-8 sm:py-16 lg:py-20 border-b border-zinc-200/70 dark:border-white/10 relative scroll-mt-24"
+          className="py-8 sm:py-14 lg:py-16 border-b border-zinc-200/70 dark:border-white/10 relative scroll-mt-24 space-y-8 sm:space-y-12"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-12 lg:gap-16 items-center">
-            {/* Left: The Physical Vinyl Record (Unboxed, Floating with Ambient Glow) */}
-            <div className="lg:col-span-6 flex justify-center lg:justify-start">
-              <button
-                type="button"
-                className="group relative w-full max-w-56 sm:max-w-95 md:max-w-110 aspect-square select-none cursor-pointer text-left block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
-                onClick={() => {
-                  const el = document.getElementById(featuredAlbum.id)
-                  if (el) el.scrollIntoView({ behavior: shouldReduceMotion ? "auto" : "smooth" })
-                }}
-                aria-label={`View ${featuredAlbum.title} in catalog`}
-              >
-                {/* Ambient artwork light blur */}
-                <span className="block absolute -inset-10 pointer-events-none" aria-hidden="true">
-                  <Image
-                    src={featuredAlbum.cover}
-                    alt=""
-                    fill
-                    fetchPriority="low"
-                    sizes="(max-width: 640px) 280px, (max-width: 1024px) 380px, 440px"
-                    className="object-cover blur-3xl scale-110 opacity-40 dark:opacity-35 saturate-150 transition-opacity duration-700"
-                  />
-                </span>
+          {/* Top: Interactive 3D Fanned Album Rail */}
+          <AlbumRail
+            albums={albums}
+            activeIndex={featuredIndex}
+            onActiveIndexChange={(idx) => {
+              const next = albums[idx]
+              if (next) setFeaturedAlbum(next)
+            }}
+            getCatalogNo={(album) => getCatalogNo(album.id)}
+            size="compact"
+            ariaLabel="Featured releases rail"
+          />
 
-                {/* Tactile Vinyl Disc sliding out */}
-                <span
-                  aria-hidden="true"
-                  className="block absolute top-[3%] h-[78%] aspect-square rounded-full left-[8%] group-hover:translate-x-[16%] transition-transform duration-700 ease-out-expo motion-reduce:transition-none motion-reduce:transform-none shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] z-0"
-                  style={{
-                    background: "repeating-radial-gradient(circle, #09090B 0 2px, #1C1C21 2px 3px)",
-                  }}
-                >
-                  <span className="block absolute inset-[33%] rounded-full overflow-hidden border border-white/20">
-                    <Image src={featuredAlbum.cover} alt="" fill fetchPriority="low" sizes="120px" className="object-cover" />
-                  </span>
-                  <span className="block absolute inset-[48.5%] rounded-full bg-zinc-100 dark:bg-[#08080A] border border-white/20" />
-                </span>
-
-                {/* Jacket Sleeve (84% width & height, z-10) */}
-                <span className="block relative z-10 w-[84%] aspect-square rounded-2xl overflow-hidden bg-zinc-200 dark:bg-[#14141B] border border-zinc-200/80 dark:border-white/10 shadow-[0_30px_60px_-24px_rgba(9,9,11,0.45)] transition-transform duration-500 group-hover:scale-102 motion-reduce:transition-none motion-reduce:transform-none">
-                  <Image
-                    src={featuredAlbum.cover}
-                    alt={`${featuredAlbum.title} album cover`}
-                    fill
-                    sizes="(max-width: 640px) 224px, (max-width: 1024px) 350px, 400px"
-                    preload
-                    fetchPriority="high"
-                    className="object-cover"
-                  />
-                </span>
-              </button>
-            </div>
-
-            {/* Right: Unboxed Editorial Typography & Controls */}
-            <div className="lg:col-span-6 min-w-0 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                <span className="uppercase tracking-wider font-semibold text-zinc-950 dark:text-[#D4FF00]">
+          {/* Bottom: Unboxed Editorial Details & Debounced Spotify Embed */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7 min-w-0 space-y-4">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#66627A] dark:text-[#A39EB8]">
+                <span className="uppercase tracking-wider font-semibold text-[#635BFF] dark:text-[#A89BFF]">
                   Featured Release
                 </span>
-                <span>&bull;</span>
+                <span aria-hidden="true">&bull;</span>
                 <span>#{String(getCatalogNo(featuredAlbum.id)).padStart(2, "0")}</span>
-                <span>&bull;</span>
+                <span aria-hidden="true">&bull;</span>
                 <span className="uppercase">{featuredAlbum.type}</span>
               </div>
 
               <h2
                 id="featured-record-title"
-                className="font-display font-black text-3xl sm:text-4xl lg:text-5xl tracking-[-0.04em] leading-[1.02] text-zinc-950 dark:text-white"
+                className="font-display font-black text-3xl sm:text-4xl lg:text-5xl tracking-[-0.04em] leading-[1.02] text-[#181624] dark:text-[#F6F5FA]"
               >
                 {featuredAlbum.title}
               </h2>
 
-              <div className="flex items-center gap-3 text-sm text-zinc-700 dark:text-zinc-300">
+              <div className="flex items-center gap-3 text-sm text-[#181624]/80 dark:text-[#F6F5FA]/80">
                 {featuredUnitLink ? (
                   <Link
                     href={featuredUnitLink.href}
-                    className="font-semibold text-zinc-950 dark:text-[#D4FF00] hover:underline inline-flex items-center gap-1"
+                    className="font-semibold text-[#635BFF] dark:text-[#A89BFF] hover:underline inline-flex items-center gap-1"
                   >
                     <span>{featuredAlbum.unit}</span>
                     <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -296,7 +447,7 @@ export default function AlbumsClient() {
                 ) : (
                   <span className="font-semibold">{featuredAlbum.unit ?? "tripleS"}</span>
                 )}
-                <span className="text-zinc-300 dark:text-zinc-700">&bull;</span>
+                <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">&bull;</span>
                 <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
                   {featuredAlbum.releaseDate}
                 </span>
@@ -306,36 +457,49 @@ export default function AlbumsClient() {
                 {featuredAlbum.description}
               </p>
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center gap-3">
                 <a
                   href={featuredAlbum.spotifyLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-magnetic inline-flex items-center gap-2 rounded-full bg-zinc-950 text-white dark:bg-[#D4FF00] dark:text-black px-6 py-3 [@media(pointer:coarse)]:min-h-11 text-sm font-bold hover:bg-zinc-800 dark:hover:bg-[#E2FF33] active:scale-[0.98] transition-[background-color,transform] shadow-sm"
+                  className="btn-magnetic inline-flex items-center gap-2 rounded-full bg-[#635BFF] text-white dark:bg-[#A89BFF] dark:text-[#0B0A14] px-6 py-3 pointer-coarse:min-h-11 text-sm font-sans font-semibold hover:bg-[#5249F5] dark:hover:bg-[#B8ADFF] active:scale-[0.98] transition-[background-color,transform] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
                 >
-                  <FaSpotify className="w-4 h-4 text-[#1DB954] dark:text-black" aria-hidden="true" />
+                  <FaSpotify className="w-4 h-4 text-white dark:text-[#0B0A14]" aria-hidden="true" />
                   <span>Stream on Spotify</span>
                   <ArrowUpRight className="btn-arrow w-4 h-4" aria-hidden="true" />
                 </a>
-              </div>
 
-              {/* Embedded Player */}
-              {featuredEmbedUrl && (
-                <div className="pt-4 max-w-xl">
-                  <div className="rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/10 bg-black shadow-md">
-                    <iframe
-                      src={featuredEmbedUrl}
-                      width="100%"
-                      height="152"
-                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                      loading="lazy"
-                      title={`${featuredAlbum.title} Spotify player`}
-                      className="w-full border-0"
-                    />
-                  </div>
-                </div>
-              )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById(featuredAlbum.id)
+                    if (el) {
+                      el.scrollIntoView({ behavior: shouldReduceMotion ? "auto" : "smooth" })
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-3 pointer-coarse:min-h-11 rounded-full bg-[#F5F3FA] hover:bg-[#EAE6F6] dark:bg-white/5 dark:hover:bg-white/10 text-xs font-sans font-medium text-[#181624] dark:text-[#F6F5FA] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
+                >
+                  <span>Locate in Catalog</span>
+                </button>
+              </div>
             </div>
+
+            {/* Right: Embedded Spotify Player */}
+            {featuredEmbedUrl && (
+              <div className="lg:col-span-5">
+                <div className="rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/10 bg-black shadow-md">
+                  <iframe
+                    src={featuredEmbedUrl}
+                    width="100%"
+                    height="152"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy"
+                    title={`${settledAlbum.title} Spotify player`}
+                    className="w-full border-0"
+                  />
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
@@ -351,10 +515,10 @@ export default function AlbumsClient() {
                   key={cat.value}
                   aria-pressed={isActive}
                   onClick={() => setSelectedCategory(cat.value)}
-                  className={`px-3.5 sm:px-4 py-2 [@media(pointer:coarse)]:min-h-11 rounded-full text-xs font-mono transition-[background-color,color] shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] ${
+                  className={`px-3 sm:px-3.5 py-2 pointer-coarse:min-h-11 rounded-full text-xs font-sans transition-[background-color,color] shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] ${
                     isActive
-                      ? "bg-zinc-950 text-white dark:bg-[#D4FF00] dark:text-black font-bold shadow-xs"
-                      : "text-zinc-500 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5"
+                      ? "bg-[#635BFF] text-white dark:bg-[#A89BFF] dark:text-[#0B0A14] font-semibold shadow-xs"
+                      : "font-medium text-[#66627A] dark:text-[#A39EB8] hover:text-[#181624] dark:hover:text-[#F6F5FA] hover:bg-[#F5F3FA] dark:hover:bg-white/5"
                   }`}
                 >
                   {cat.label}
@@ -363,10 +527,18 @@ export default function AlbumsClient() {
             })}
           </div>
 
-          {/* Right Controls: Search, Sort, View Toggle */}
+          {/* Right Controls: Count, Search, Sort, View Toggle */}
           <div className="flex items-center gap-2.5 sm:gap-3 w-full md:w-auto">
+            <span
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              className="sr-only xl:not-sr-only xl:inline-block text-xs font-mono text-zinc-500 dark:text-zinc-400 tabular-nums shrink-0 mr-1"
+            >
+              {filteredAlbums.length} {filteredAlbums.length === 1 ? "release" : "releases"}
+            </span>
             {/* Live Search */}
-            <div className="relative grow md:w-64">
+            <div className="relative grow md:w-48 xl:w-52">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
               <input
                 type="search"
@@ -374,13 +546,13 @@ export default function AlbumsClient() {
                 aria-label="Search album or song"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-10 py-2 [@media(pointer:coarse)]:min-h-11 rounded-full bg-zinc-100 dark:bg-white/5 text-xs text-zinc-950 dark:text-white placeholder-zinc-500 dark:placeholder-zinc-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] font-mono transition-[box-shadow,background-color]"
+                className="w-full pl-9 pr-10 py-2 pointer-coarse:min-h-11 rounded-full bg-[#F5F3FA] dark:bg-white/5 text-xs text-[#181624] dark:text-[#F6F5FA] placeholder-[#66627A]/70 dark:placeholder-[#A39EB8]/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] font-sans transition-[box-shadow,background-color]"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 min-h-7 min-w-7 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 inline-flex items-center justify-center rounded-full text-xs font-mono text-zinc-500 hover:text-zinc-950 dark:hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 min-h-7 min-w-7 pointer-coarse:min-h-11 pointer-coarse:min-w-11 inline-flex items-center justify-center rounded-full text-xs font-sans text-[#66627A] hover:text-[#181624] dark:hover:text-[#F6F5FA] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
                   aria-label="Clear search"
                 >
                   &times;
@@ -392,23 +564,23 @@ export default function AlbumsClient() {
             <button
               type="button"
               onClick={() => setSortOrder((prev) => (prev === "newest" ? "oldest" : "newest"))}
-              className="px-3.5 py-2 [@media(pointer:coarse)]:min-h-11 rounded-full bg-zinc-100 dark:bg-white/5 text-xs font-mono text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+              className="px-3.5 py-2 pointer-coarse:min-h-11 rounded-full bg-[#F5F3FA] dark:bg-white/5 text-xs font-sans font-medium text-[#66627A] dark:text-[#A39EB8] hover:text-[#181624] dark:hover:text-[#F6F5FA] transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
               aria-label={`Sort releases: currently ${sortOrder === "newest" ? "Newest" : "Oldest"}`}
             >
               {sortOrder === "newest" ? "Newest" : "Oldest"}
             </button>
 
             {/* View Mode Toggle: Desktop & Tablet Only (Hidden on Mobile) */}
-            <div className="hidden sm:inline-flex items-center p-1 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200/60 dark:border-white/10 shrink-0">
+            <div className="hidden sm:inline-flex items-center p-1 rounded-full bg-[#F5F3FA] dark:bg-white/5 border border-[#181624]/10 dark:border-white/10 shrink-0">
               <button
                 type="button"
                 aria-pressed={viewMode === "crate"}
                 onClick={() => setViewMode("crate")}
-                aria-label="Vinyl crate grid view"
-                className={`p-1.5 rounded-full transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] ${
+                aria-label="Poster grid view"
+                className={`p-1.5 rounded-full transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] ${
                   viewMode === "crate"
-                    ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs"
-                    : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200"
+                    ? "bg-white dark:bg-[#141224] text-[#181624] dark:text-[#F6F5FA] shadow-xs"
+                    : "text-[#66627A] dark:text-[#A39EB8] hover:text-[#181624] dark:hover:text-[#F6F5FA]"
                 }`}
               >
                 <LayoutGrid className="w-4 h-4" aria-hidden="true" />
@@ -418,10 +590,10 @@ export default function AlbumsClient() {
                 aria-pressed={viewMode === "spreads"}
                 onClick={() => setViewMode("spreads")}
                 aria-label="Editorial spreads view"
-                className={`p-1.5 rounded-full transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] ${
+                className={`p-1.5 rounded-full transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] ${
                   viewMode === "spreads"
-                    ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs"
-                    : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200"
+                    ? "bg-white dark:bg-[#141224] text-[#181624] dark:text-[#F6F5FA] shadow-xs"
+                    : "text-[#66627A] dark:text-[#A39EB8] hover:text-[#181624] dark:hover:text-[#F6F5FA]"
                 }`}
               >
                 <LayoutList className="w-4 h-4" aria-hidden="true" />
@@ -442,8 +614,8 @@ export default function AlbumsClient() {
               transition={{ duration: shouldReduceMotion ? 0.01 : 0.2 }}
               className="text-center py-16 sm:py-24"
             >
-              <Disc3 className="w-8 h-8 text-zinc-400 mx-auto mb-3 opacity-60" aria-hidden="true" />
-              <p className="text-zinc-500 font-mono text-sm">
+              <SearchX className="w-8 h-8 text-zinc-400 mx-auto mb-3 opacity-60" aria-hidden="true" />
+              <p className="text-zinc-500 dark:text-zinc-400 font-mono text-sm">
                 No releases found matching &ldquo;{searchQuery}&rdquo;.
               </p>
               <button
@@ -453,21 +625,20 @@ export default function AlbumsClient() {
                   setSearchQuery("")
                   setSortOrder("newest")
                 }}
-                className="mt-4 [@media(pointer:coarse)]:min-h-11 px-4 text-xs font-mono font-bold text-zinc-950 dark:text-[#D4FF00] underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] rounded-sm"
+                className="mt-4 pointer-coarse:min-h-11 px-4 text-xs font-sans font-semibold text-[#635BFF] dark:text-[#A89BFF] underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] rounded-sm"
               >
                 Reset filters
               </button>
             </motion.div>
           ) : viewMode === "crate" ? (
-            /* ── A. Pure Vinyl Crate Archive (2-col mobile, 3-col desktop) ── */
+            /* ── A. Music Poster Grid (1-col mobile, 2-col tablet, 3-col desktop) ── */
             <motion.ul
               role="list"
               layout={!shouldReduceMotion}
-              className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 sm:gap-x-14 lg:gap-x-16 xl:gap-x-20 sm:gap-y-18 lg:gap-y-20"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10"
             >
               {filteredAlbums.map((album, index) => {
                 const catNo = getCatalogNo(album.id)
-                const unitLink = getUnitLink(album.unit)
                 const isSelected = featuredAlbum.id === album.id
 
                 return (
@@ -481,135 +652,17 @@ export default function AlbumsClient() {
                       duration: shouldReduceMotion ? 0.01 : 0.4,
                       delay: shouldReduceMotion ? 0 : index * 0.02,
                     }}
-                    className="group scroll-mt-28 w-full"
+                    className="scroll-mt-28 w-full"
                   >
-                    <article className="h-full flex flex-col">
-                      {/* The Vinyl Sleeve (No Card Box, Floating Pure Physical Record) */}
-                      <button
-                        type="button"
-                        onClick={() => inspectOnDeck(album)}
-                        className="group/vinyl relative aspect-square w-full mb-3 sm:mb-5 select-none cursor-pointer text-left block rounded-xl sm:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
-                        aria-label={`Inspect ${album.title} on deck`}
-                      >
-                        {/* Vinyl disc (78% diameter, tucked inside 84% sleeve at rest, slides out on hover) */}
-                        <span
-                          aria-hidden="true"
-                          className="block absolute top-[3%] h-[78%] aspect-square rounded-full left-[4%] group-hover/vinyl:translate-x-[16%] transition-transform duration-500 ease-out-expo motion-reduce:transition-none motion-reduce:transform-none shadow-[0_16px_36px_-12px_rgba(0,0,0,0.55)] z-0"
-                          style={{
-                            background:
-                              "repeating-radial-gradient(circle, #09090B 0 2px, #1C1C21 2px 3px)",
-                          }}
-                        >
-                          <span className="block absolute inset-[33%] rounded-full overflow-hidden border border-white/20">
-                            <Image
-                              src={album.cover}
-                              alt=""
-                              fill
-                              loading="lazy"
-                              sizes="100px"
-                              className="object-cover"
-                            />
-                          </span>
-                          <span className="block absolute inset-[48.5%] rounded-full bg-[#FAFAFA] dark:bg-[#08080A] border border-white/20" />
-                        </span>
-
-                        {/* Front Sleeve Jacket (84% width & height, z-10) */}
-                        <span
-                          className={`block relative z-10 w-[84%] aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-zinc-200 dark:bg-zinc-900 border ${
-                            isSelected
-                              ? "border-zinc-950 dark:border-[#D4FF00] shadow-[0_20px_45px_-12px_rgba(0,0,0,0.6)]"
-                              : "border-zinc-200/80 dark:border-white/10 shadow-xl"
-                          } transition-transform duration-500 group-hover/vinyl:scale-102 motion-reduce:transition-none motion-reduce:transform-none`}
-                        >
-                          <Image
-                            src={album.cover}
-                            alt={`${album.title} album cover`}
-                            fill
-                            loading="lazy"
-                            sizes="(max-width: 640px) 45vw, (max-width: 1024px) 50vw, 33vw"
-                            className="object-cover"
-                          />
-                        </span>
-                      </button>
-
-                      {/* Unboxed Editorial Typography Beneath */}
-                      <div className="space-y-1.5 sm:space-y-2 flex-1 flex flex-col">
-                        {/* Kicker: Catalog Index + Release Date + Type + Active On Deck Pill */}
-                        <div className="flex items-center justify-between gap-1 text-[11px] sm:text-xs font-mono text-zinc-500">
-                          <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
-                            <span className="font-bold text-zinc-950 dark:text-[#D4FF00] shrink-0">
-                              #{String(catNo).padStart(2, "0")}
-                            </span>
-                            <span aria-hidden="true">&bull;</span>
-                            <span className="shrink-0">{album.releaseDate.slice(-4)}</span>
-                            <span className="hidden sm:inline" aria-hidden="true">&bull;</span>
-                            <span className="hidden sm:inline uppercase text-[11px] tracking-wider">{album.type}</span>
-                          </div>
-
-                          {isSelected && (
-                            <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-zinc-950 text-white dark:bg-[#D4FF00] dark:text-black font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-wider shrink-0">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#D4FF00] dark:bg-black animate-pulse motion-reduce:animate-none" aria-hidden="true" />
-                              On Deck
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Title */}
-                        <h3 className="font-display font-black text-base sm:text-xl md:text-2xl text-zinc-950 dark:text-white tracking-tight text-balance leading-snug">
-                          <button
-                            type="button"
-                            onClick={() => inspectOnDeck(album)}
-                            className="text-left hover:opacity-80 transition-opacity cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] rounded-sm"
-                          >
-                            {album.title}
-                          </button>
-                        </h3>
-
-                        {/* Unit */}
-                        <div className="text-[11px] sm:text-xs font-mono">
-                          {unitLink ? (
-                            <Link
-                              href={unitLink.href}
-                              className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-[#D4FF00] hover:underline"
-                            >
-                              {album.unit}
-                            </Link>
-                          ) : (
-                            <span className="text-zinc-500">{album.unit ?? "tripleS"}</span>
-                          )}
-                        </div>
-
-                        {/* Description (Consistent height for aligned action buttons) */}
-                        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2 leading-relaxed text-pretty min-h-9 sm:min-h-11">
-                          {album.description}
-                        </p>
-
-                        {/* Direct Actions: Unified buttons */}
-                        <div className="mt-auto pt-2 flex items-center justify-between gap-2 text-xs font-mono border-t border-zinc-200/50 dark:border-white/5">
-                          <button
-                            type="button"
-                            onClick={() => inspectOnDeck(album)}
-                            className="inline-flex items-center gap-1.5 [@media(pointer:coarse)]:min-h-11 text-zinc-950 dark:text-[#D4FF00] font-bold hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] rounded-sm"
-                          >
-                            <Disc3 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            <span className="sm:hidden">Inspect</span>
-                            <span className="hidden sm:inline">Inspect on Deck</span>
-                            <span className="sr-only"> {album.title}</span>
-                          </button>
-
-                          <a
-                            href={album.spotifyLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 [@media(pointer:coarse)]:min-h-11 text-emerald-600 dark:text-emerald-400 hover:underline shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] rounded-sm"
-                          >
-                            <FaSpotify className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>Spotify</span>
-                            <span className="sr-only"> {album.title}</span>
-                            <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-                          </a>
-                        </div>
-                      </div>
+                    <article className="h-full">
+                      <AlbumPosterCard
+                        album={album}
+                        catalogNo={catNo}
+                        isSelected={isSelected}
+                        onInspect={() => inspectOnDeck(album)}
+                        inspectLabel={`Inspect ${album.title} on deck`}
+                        variant="crate"
+                      />
                     </article>
                   </motion.li>
                 )
@@ -642,73 +695,37 @@ export default function AlbumsClient() {
                     className="py-10 sm:py-16 lg:py-20 first:pt-4 last:pb-12 scroll-mt-28"
                   >
                     <article className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-12 lg:gap-16 items-center">
-                      {/* Column 1: Unboxed Vinyl Jacket Sleeve */}
+                      {/* Column 1: Album Poster Card */}
                       <div className={`lg:col-span-5 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
-                        <button
-                          type="button"
-                          onClick={() => inspectOnDeck(album)}
-                          className="group/vinyl relative aspect-square w-full max-w-60 sm:max-w-85 md:max-w-95 mx-auto select-none cursor-pointer text-left block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
-                          aria-label={`Inspect ${album.title} on deck`}
-                        >
-                          {/* Vinyl disc (78% diameter, tucked inside 84% sleeve at rest, slides out on hover) */}
-                          <span
-                            aria-hidden="true"
-                            className="block absolute top-[3%] h-[78%] aspect-square rounded-full left-[4%] group-hover/vinyl:translate-x-[16%] transition-transform duration-700 ease-out-expo motion-reduce:transition-none motion-reduce:transform-none shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)] z-0"
-                            style={{
-                              background:
-                                "repeating-radial-gradient(circle, #09090B 0 2px, #1C1C21 2px 3px)",
-                            }}
-                          >
-                            <span className="block absolute inset-[33%] rounded-full overflow-hidden border border-white/20">
-                              <Image
-                                src={album.cover}
-                                alt=""
-                                fill
-                                loading="lazy"
-                                sizes="120px"
-                                className="object-cover"
-                              />
-                            </span>
-                            <span className="block absolute inset-[48.5%] rounded-full bg-[#FAFAFA] dark:bg-[#08080A] border border-white/20" />
-                          </span>
-
-                          {/* Front Sleeve Jacket (84% width & height) */}
-                          <span
-                            className={`block relative z-10 w-[84%] aspect-square rounded-2xl overflow-hidden bg-zinc-200 dark:bg-zinc-900 border ${
-                              isSelected
-                                ? "border-zinc-950 dark:border-[#D4FF00] shadow-[0_20px_45px_-12px_rgba(0,0,0,0.6)]"
-                                : "border-zinc-200/80 dark:border-white/10 shadow-2xl"
-                            } transition-transform duration-500 group-hover/vinyl:scale-102 motion-reduce:transition-none motion-reduce:transform-none`}
-                          >
-                            <Image
-                              src={album.cover}
-                              alt={`${album.title} album cover`}
-                              fill
-                              loading="lazy"
-                              sizes="(max-width: 640px) 240px, (max-width: 1024px) 50vw, 380px"
-                              className="object-cover"
-                            />
-                          </span>
-                        </button>
+                        <div className="w-full max-w-sm sm:max-w-md mx-auto">
+                          <AlbumPosterCard
+                            album={album}
+                            catalogNo={catNo}
+                            isSelected={isSelected}
+                            onInspect={() => inspectOnDeck(album)}
+                            inspectLabel={`Inspect ${album.title} on deck`}
+                            variant="spreads"
+                          />
+                        </div>
                       </div>
 
                       {/* Column 2: Unboxed Typography & Lore */}
                       <div className={`lg:col-span-7 space-y-4 ${isEven ? "lg:order-2" : "lg:order-1"}`}>
                         {/* Kicker */}
-                        <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-zinc-500">
-                          <span className="font-display font-black text-sm text-zinc-950 dark:text-[#D4FF00]">
+                        <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-[#66627A] dark:text-[#A39EB8]">
+                          <span className="font-display font-black text-sm text-[#635BFF] dark:text-[#A89BFF]">
                             #{String(catNo).padStart(2, "0")}
                           </span>
-                          <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">&bull;</span>
-                          <span className="uppercase tracking-wider font-semibold text-zinc-700 dark:text-zinc-300">
+                          <span className="text-[#181624]/20 dark:text-white/20" aria-hidden="true">&bull;</span>
+                          <span className="uppercase tracking-wider font-semibold text-[#181624]/80 dark:text-[#F6F5FA]/80">
                             {album.releaseDate}
                           </span>
-                          <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">&bull;</span>
-                          <span className="text-zinc-500 uppercase tracking-wider">{album.type}</span>
+                          <span className="text-[#181624]/20 dark:text-white/20" aria-hidden="true">&bull;</span>
+                          <span className="text-[#66627A] dark:text-[#A39EB8] uppercase tracking-wider">{album.type}</span>
 
                           {isSelected && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-zinc-950 text-white dark:bg-[#D4FF00] dark:text-black font-mono text-[10px] font-bold uppercase tracking-wider shrink-0 ml-auto">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#D4FF00] dark:bg-black animate-pulse motion-reduce:animate-none" aria-hidden="true" />
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#635BFF] text-white dark:bg-[#A89BFF] dark:text-[#0B0A14] font-sans text-[11px] font-semibold shrink-0 ml-auto">
+                              <span className="w-1.5 h-1.5 rounded-full bg-white dark:bg-[#0B0A14] animate-pulse motion-reduce:animate-none" aria-hidden="true" />
                               On Deck
                             </span>
                           )}
@@ -716,21 +733,21 @@ export default function AlbumsClient() {
 
                         {/* Title */}
                         <div>
-                          <h3 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-tight text-zinc-950 dark:text-white text-balance leading-snug">
+                          <h3 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-tight text-[#181624] dark:text-[#F6F5FA] text-balance leading-snug">
                             <button
                               type="button"
                               onClick={() => inspectOnDeck(album)}
-                              className="text-left hover:opacity-80 transition-opacity cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00] rounded-sm"
+                              className="text-left hover:opacity-80 transition-opacity cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF] rounded-sm"
                             >
                               {album.title}
                             </button>
                           </h3>
                           <div className="flex items-center gap-2 text-xs font-mono mt-2">
-                            <span className="text-zinc-400">Unit:</span>
+                            <span className="text-[#66627A] dark:text-[#A39EB8]">Unit:</span>
                             {unitLink ? (
                               <Link
                                 href={unitLink.href}
-                                className="font-semibold text-zinc-950 dark:text-[#D4FF00] hover:underline underline-offset-2 inline-flex items-center gap-1"
+                                className="font-semibold text-[#635BFF] dark:text-[#A89BFF] hover:underline underline-offset-2 inline-flex items-center gap-1"
                               >
                                 <span>{album.unit}</span>
                                 <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -754,9 +771,9 @@ export default function AlbumsClient() {
                             href={album.spotifyLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn-magnetic inline-flex items-center gap-2 rounded-full bg-zinc-950 text-white dark:bg-[#D4FF00] dark:text-black px-5 py-2.5 [@media(pointer:coarse)]:min-h-11 text-xs font-mono font-bold uppercase tracking-wider hover:bg-zinc-800 dark:hover:bg-[#E2FF33] transition-colors shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+                            className="btn-magnetic inline-flex items-center gap-2 rounded-full bg-[#635BFF] text-white dark:bg-[#A89BFF] dark:text-[#0B0A14] px-5 py-2.5 pointer-coarse:min-h-11 text-xs font-sans font-semibold hover:bg-[#5249F5] dark:hover:bg-[#B8ADFF] transition-colors shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
                           >
-                            <FaSpotify className="w-4 h-4 text-[#1DB954] dark:text-black" aria-hidden="true" />
+                            <FaSpotify className="w-4 h-4 text-white dark:text-[#0B0A14]" aria-hidden="true" />
                             <span>Stream on Spotify</span>
                             <span className="sr-only"> {album.title}</span>
                             <ArrowUpRight className="btn-arrow w-3.5 h-3.5" aria-hidden="true" />
@@ -765,9 +782,8 @@ export default function AlbumsClient() {
                           <button
                             type="button"
                             onClick={() => inspectOnDeck(album)}
-                            className="inline-flex items-center gap-1.5 px-4 py-2.5 [@media(pointer:coarse)]:min-h-11 rounded-full bg-zinc-100 hover:bg-zinc-200 dark:bg-white/5 dark:hover:bg-white/10 text-xs font-mono font-medium text-zinc-800 dark:text-zinc-200 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 dark:focus-visible:outline-[#D4FF00]"
+                            className="inline-flex items-center gap-1.5 px-4 py-2.5 pointer-coarse:min-h-11 rounded-full bg-[#F5F3FA] hover:bg-[#EAE6F6] dark:bg-white/5 dark:hover:bg-white/10 text-xs font-sans font-medium text-[#181624] dark:text-[#F6F5FA] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635BFF] dark:focus-visible:outline-[#A89BFF]"
                           >
-                            <Disc3 className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Inspect on Deck</span>
                             <span className="sr-only"> {album.title}</span>
                           </button>
