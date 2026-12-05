@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "motion", "gsap"],
   },
   images: {
+    unoptimized: true,
     formats: ['image/webp'],
     qualities: [75, 90],
     minimumCacheTTL: process.env.NODE_ENV === "development" ? 0 : 2592000, // 0 in dev, 30 days on production edge
